@@ -12,11 +12,12 @@ services:
         protected applications.
 
         Each credential service must contain:
-          * name
-          * enc_key
-          * host
-          * url_pattern
-          * user_attribute
+
+         - `name`
+         - `enc_key`
+         - `host`
+         - `url_pattern`
+         - `user_attribute`
 
         This entry is an array and can be used to specify multiple credential
         services.
@@ -71,7 +72,7 @@ services:
           url_pattern:
             description: >
               The path of the endpoint where the credentials will be retrieved
-              from. This must contain the {user} and {resource} macros.
+              from. This must contain the `{user}` and `{resource}` macros.
               When communicating with the credential service, IAG will
               substitute `{resource}` for the resource name provided in the
               configuration which refers to this credential service.
@@ -80,7 +81,7 @@ services:
           user_attribute:
             description: >
               The name of the credential attribute which is used to populate
-              the {user} macro in the URL used when communicating with the
+              the `{user}` macro in the URL used when communicating with the
               credential service.
             type: string
             default: AZN_PRINCIPAL_ID
@@ -174,8 +175,8 @@ services:
                     description: >
                       Specifies how the client id and secret will be posted
                       to the authentication endpoint.
-                        - If this value is `form`, the client id and secret will be included in forms POST data.
-                        - If this value is `basic`, a basic authentication header will be constructed using the client id and secret.
+                       - If this value is `form`, the client id and secret will be included in forms POST data.
+                       - If this value is `basic`, a basic authentication header will be constructed using the client id and secret.
                     type: string
                     default: basic
                     enum:
@@ -183,7 +184,7 @@ services:
                       - form
               access_token:
                 description: >
-                  Uses an access token presented in the authorization header
+                  Uses an access token presented in the `Authorization` header
                   as a bearer token when communicating with the credential
                   service.
                 type: object
@@ -215,16 +216,17 @@ services:
                       to the credential service.
                     type: string
     kerberos:
-      description: >
+      description: |
         This configuration is used to describe a Kerberos configuration file
         which IAG can use to perform Kerberos Constrained Delegation as a means of
         authentication to a protected application.
 
         The Kerberos service must contain:
-          * keytab
-          * keytab_spn
-          * realms
-          * libdefaults
+
+         - `keytab`
+         - `keytab_spn`
+         - `realms`
+         - `libdefaults`
 
         `keytab_spn` and `keytab` must correspond to the service principal name
         and generated key table for a user which IAG will authenticate itself
@@ -256,7 +258,7 @@ services:
           description: >
             The service principal name of the impersonating user when creating a Kerberos token.
             The service principal name can be determined by executing the Microsoft utility
-            `setspn` (that is, setspn -L user, where user is the identity of the IAG
+            `setspn` (that is, `setspn -L <user>`, where `<user>` is the identity of the IAG
             account).
           type: string
           x-name: Keytab SPN
@@ -284,7 +286,7 @@ services:
               properties:
                 description: >
                   Advanced additional properties to be added to the Realm configuration.
-                  These properties correspond to the properties in the [realms] &lt;realm name&gt; section of krb5.conf.
+                  These properties correspond to the properties in the `[realms] <realm name>` section of `krb5.conf`.
                 type: array
                 items:
                   title: ServicesKerberosProperties
@@ -307,7 +309,7 @@ services:
         libdefaults:
           description: >
             Advanced additional properties to be added to the Kerberos library configuration.
-            These properties correspond to the properties in the [libdefaults] section of krb5.conf.
+            These properties correspond to the properties in the `[libdefaults]` section of `krb5.conf`.
           type: object
           x-name: libdefaults
           properties:
@@ -662,8 +664,8 @@ services:
                               The name(s) of the groups which will be permitted.
 
                               For a list of valid ciphers, see:
-                                - [Supported Groups](#supported-groups)
-                                - [Supported Groups for TLSv1.3](#supported-groups-for-tlsv13)
+                                - [Supported Groups](#services_redis_collections_servers_ssl_supported_groups-supported-groups)
+                                - [Supported Groups for TLSv1.3](#services_redis_collections_servers_ssl_supported_groups-supported-groups-for-tlsv13)
                             type: string
                             x-uuid: true
                             x-required: true

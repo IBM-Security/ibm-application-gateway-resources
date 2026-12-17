@@ -22,20 +22,20 @@ When a language other than English or French is requested, the page will fall ba
 
 | `language_code` | Language              |
 |-----------------|-----------------------|
-| pt              | Brazilian Portuguese  |
-| cs              | Czech                 |
-| zh_CN           | Chinese (Simplified)  |
-| zh_TW           | Chinese (Traditional) |
-| C               | English               |
-| fr              | French                |
-| de              | German                |
-| hu              | Hungarian             |
-| it              | Italian               |
-| ja              | Japanese              |
-| ko              | Korean                |
-| pl              | Polish                |
-| es              | Spanish               |
-| ru              | Russian               |
+| `pt`            | Brazilian Portuguese  |
+| `cs`            | Czech                 |
+| `zh_CN`         | Chinese (Simplified)  |
+| `zh_TW`         | Chinese (Traditional) |
+| `C`             | English               |
+| `fr`            | French                |
+| `de`            | German                |
+| `hu`            | Hungarian             |
+| `it`            | Italian               |
+| `ja`            | Japanese              |
+| `ko`            | Korean                |
+| `pl`            | Polish                |
+| `es`            | Spanish               |
+| `ru`            | Russian               |
 
 #### page_name
 
@@ -44,13 +44,13 @@ The list of valid page_names are:
 
 | `page_name`           |
 |-----------------------|
-| help                  |
-| login_success         |
-| logout                |
-| oidc_fragment         |
-| ratelimit             |
-| redirect              |
-| temp_cache_response |
+| `help`                |
+| `login_success`       |
+| `logout`              |
+| `oidc_fragment`       |
+| `ratelimit`           |
+| `redirect`            |
+| `temp_cache_response` |
 
 #### response_code
 

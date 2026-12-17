@@ -138,7 +138,7 @@ policies:
             secret name for the second parameter.
 
             For example, the following Lua snippet loads the value of a
-            secret named "serviceApiKey":
+            secret named `serviceApiKey`:
 
             ```
             value = Control.getConfig(nil, "serviceApiKey")
@@ -179,7 +179,7 @@ policies:
             are not executed directly but can be loaded using the `require`
             function within any transformation rule.
 
-            For example, if you define a utility script named "common_utils",
+            For example, if you define a utility script named `common_utils`,
             you can include it in your transformation rules with:
 
             ```
@@ -226,9 +226,9 @@ policies:
         CORS aware clients.
 
         Each defined policy must at a minimum contain:
-          * name
-          * method
-          * policy:allow_origins
+         - `name`
+         - `method`
+         - `policy/allow_origins`
 
         This entry is an array and can be used to specify multiple CORS policies.
 
@@ -420,7 +420,7 @@ policies:
           methods:
             description: >
               The methods to which this rate limiting rule will be
-              applied. If the wildcard "*" is specified all methods will be matched.
+              applied. If the wildcard `*` is specified all methods will be matched.
             type: array
             items:
               type: string
@@ -525,18 +525,23 @@ policies:
             type: string
 
     authorization:
-      description: >
+      description: |
         The gateway can apply authorization rules to incoming requests.
         This entry defines a list of matching requests, rules and actions
         to perform if matches are found.
+
         The rules can be either:
-          * Defined directly here in an entry.
-          * Defined in the authorization section and reference by name here in an entry.
+
+         - Defined directly here in an entry.
+         - Defined in the authorization section and reference by name here in an entry.
 
         This entry defines authorization rules directly.
         There are also two pre-defined rules which can be used:
-          * "anyuser" : Which allows access to any user, even if they are not authenticated.
-          * "anyauth" : Which allows access to any authenticated user.
+
+        | Rule      | Effect |
+        | --------- | ------ |
+        | `anyuser` | Allows access to any user, even if they are not authenticated.
+        | `anyauth` | Allows access to any authenticated user.
 
 
       x-examples:
@@ -691,15 +696,15 @@ policies:
               ### Redirect URL Macros
               The following macros are available:
 
-              | Macro | Value |
-              | ------ | ------ |
-              | %USERNAME% | The current logged in user, or `unauthenticated` for unauthenticated users. |
-              | %METHOD% | The HTTP method of the request which matched this policy. |
-              | %URL% | The URL the client was attempting to access when this policy was matched. |
-              | %HOSTNAME% | The hostname (HTTP Host header) of the client request which matched this policy. |
-              | %PROTOCOL% | The protocol (`http` or `https`) which was used |
-              | %CREDATTR{<attribute_name>}% | The value of the credential attribute named by `<attribute_name>`. |
-              | %HTTPHDR{<header_name>}% | The value of the HTTP header from the client request named by `<header_name>`. |
+              | Macro                          | Value |
+              | ------------------------------ | ------ |
+              | `%USERNAME%`                   | The current logged in user, or `unauthenticated` for unauthenticated users. |
+              | `%METHOD%`                     | The HTTP method of the request which matched this policy. |
+              | `%URL%`                        | The URL the client was attempting to access when this policy was matched. |
+              | `%HOSTNAME%`                   | The hostname (HTTP Host header) of the client request which matched this policy. |
+              | `%PROTOCOL%`                   | The protocol (`http` or `https`) which was used |
+              | `%CREDATTR{<attribute_name>}%` | The value of the credential attribute named by `<attribute_name>`. |
+              | `%HTTPHDR{<header_name>}%`     | The value of the HTTP header from the client request named by `<header_name>`. |
 
             type: object
             properties:
@@ -761,21 +766,21 @@ policies:
                   This URL can contain embedded macros to include contextual
                   information about the request and client which was obligated
                   to be redirected to this URL. See the 
-                  [Redirect URL Macros](#redirect-url-macros) table above for 
+                  [Redirect URL Macros](#policies_authorization_obligation-redirect-url-macros) table above for
                   the available macros.
                 type: string
                 x-name: Redirect URL
     waf:
-      description: >
-        The gateway can act as a Web Application Firewall using the ModSecurity
-        engine.
+      description: |
+        The gateway can act as a Web Application Firewall using the ModSecurity engine.
 
         The Web Application Firewall policy must at a minimum contain:
-          * configuration
-          * rules
+
+         - `configuration`
+         - `rules`
         
         If there are no request_match entries defined, the WAF will only be
-        active when the Control.triggerWAF function has been called from 
+        active when the `Control.triggerWAF` function has been called from 
         within a Lua HTTP Transformation. 
 
       x-openapi-required:
@@ -868,8 +873,8 @@ policies:
             Application Firewall will be run.
             
             Each defined request match must contain at least:
-              * method
-              * path
+             - `method`
+             - `path`
           type: array
           items:
             type: object
@@ -1020,7 +1025,7 @@ PoliciesHttpTransformationRule:
     paths:
       description: >
         The paths for which this transformation will take place. If the wildcard
-        "*" is specified all paths will be matched. This entry is an array and can
+        `*` is specified all paths will be matched. This entry is an array and can
         be used to specify multiple paths.
       type: array
       items:
@@ -1031,7 +1036,7 @@ PoliciesHttpTransformationRule:
     method:
       description: >
         The HTTP method for which this transformation will take
-        place. If the wildcard "*" is specified all methods will be matched.
+        place. If the wildcard `*` is specified all methods will be matched.
       type: string
     rule:
       description: >
@@ -1060,7 +1065,7 @@ PoliciesHttpPostAuthnTransformationRule:
         triggered.
 
         The name of the authentication mechanism is located within the
-        AZN_CRED_AUTH_METHOD attribute of an authenticated credential.
+        `AZN_CRED_AUTH_METHOD` attribute of an authenticated credential.
 
       type: array
       items:

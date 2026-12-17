@@ -27,7 +27,7 @@ class Configurator(object):
     """
 
     def __init__(self,
-                    version          = "26.09",
+                    version          = "26.12",
                     server           = None,
                     identity         = None,
                     authorization    = None,
@@ -165,8 +165,38 @@ class Configurator(object):
     def dump(self):
         """
         Print the YAML to stdout. This should only be used for debugging purposes.
+        The values of any sensitive entries (secrets, passwords, keys and
+        tokens) are masked.
         """
-        print(yaml.dump(self.toYaml(), width=float("inf")))
+        print(yaml.dump(self.__redact(self.toYaml()), width=float("inf")))
+
+    # The names of the entries, other than those which contain 'secret' or
+    # 'password', whose values will be masked when the configuration is dumped.
+    __sensitive_names = ("key", "enc_key", "obf_key", "token", "access_token")
+
+    @classmethod
+    def __redact(self, data):
+        """
+        This private method returns a copy of the specified data in which the
+        values of any sensitive entries have been replaced with a mask.
+        """
+
+        if isinstance(data, dict):
+            redacted = {}
+            for k, v in data.items():
+                name = str(k).lower()
+                if isinstance(v, str) and (
+                        "secret" in name or "password" in name
+                        or name in self.__sensitive_names):
+                    redacted[k] = "********"
+                else:
+                    redacted[k] = self.__redact(v)
+            return redacted
+
+        if isinstance(data, list):
+            return [self.__redact(entry) for entry in data]
+
+        return data
 
     @classmethod
     def __stripEmpty(self, data):

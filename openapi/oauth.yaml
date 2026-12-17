@@ -66,7 +66,7 @@ oauth:
           Introspection can be authenticated with BA or Forms. Specify the value
           `client_secret_post` to post the client credentials or
           `client_secret_basic` to provide the credentials via the
-          Authorization header. If not provided will default to
+          `Authorization` header. If not provided will default to
           `client_secret_post`
         type: string
         default: "client_secret_post"
@@ -105,8 +105,8 @@ oauth:
           A formatted string which is used to construct the credential principal
           name from elements of the introspection response token. Claims can be
           added to the identity string, surrounded by `{}`, for example:
-            {iss}/{sub} - would construct a principal name like the following:
-            https://server.example.com/248289761001
+            `{iss}/{sub}` - would construct a principal name like the following:
+            `https://server.example.com/248289761001`
         type: string
         default: "{sub}"
 
@@ -121,7 +121,7 @@ oauth:
         description: >
           A list of JSON data elements from the introspection response token
           which should be included in or excluded from the credential as an
-          extended attribute. See the [Attributes Format](#attributes-format)
+          extended attribute. See the [Attributes Format](#identity_oauth-attributes-format)
           table for a description of the expected format.
         type: array
         items:
