@@ -2,16 +2,17 @@
 
 ## Description
 
-Controls the basic authentication information, contained within the Authorization header, that is passed to the resource server.
-See the [Basic Authentication Modes](#basic-authentication-modes)  table for a description of the available modes.
+Controls the basic authentication information, contained within the `Authorization` header, that is passed to the resource server.
+
+See the [Basic Authentication Modes](#resource_servers_identity_headers-basic-authentication-modes) table for a description of the available modes.
+
 Note that some modes require additional parameters:
-- If the `mode` is `service`, the following entries must also be
-  provided:
+
+- If the `mode` is `service`, the following entries must also be provided:
   - `service`
   - `resource_name`
 
-- If the mode is `supply`, the following entry must also be
-  provided:
+- If the mode is `supply`, the following entry must also be provided:
   - `password`
 
 

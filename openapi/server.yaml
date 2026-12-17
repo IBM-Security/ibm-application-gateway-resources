@@ -58,7 +58,7 @@ server:
         | `-`           | Indicates that the client is not permitted access. |
         | `<client-ip>` | The IP address of the client, which can also contain the pattern matching characters `*` and `?`. |
 
-        The client IP address of a request will be evaluated against each rule in sequence until a match is found.  The corresponding code (+|-) will then be used to determine whether the client connection is accepted.  If the client IP matches no configured rules the client connection will be accepted.
+        The client IP address of a request will be evaluated against each rule in sequence until a match is found.  The corresponding code (`+`|`-`) will then be used to determine whether the client connection is accepted.  If the client IP matches no configured rules the client connection will be accepted.
       x-examples:
         - server:
             client_ip_rules:
@@ -246,8 +246,8 @@ server:
 
                   For a list of valid ciphers, see:
 
-                    - [Supported Groups](#supported-groups)
-                    - [Supported Groups for TLSv1.3](#supported-groups-for-tlsv13)
+                    - [Supported Groups](#server_ssl_front_end_supported_groups-supported-groups)
+                    - [Supported Groups for TLSv1.3](#server_ssl_front_end_supported_groups-supported-groups-for-tlsv13)
                 type: string
                 x-uuid: true
                 x-required: true
@@ -256,15 +256,35 @@ server:
 
             fips_processing:
               description: >
-                A boolean which indicates whether FIPS 140 certified cryptography
-                providers should be used when communicating with clients.
+                A boolean which indicates whether FIPS 140 processing is enabled
+                when communicating with clients. When enabled, FIPS 140
+                approved algorithms are used, and other parameters, such as the
+                minimum key sizes, are restricted to FIPS 140 requirements.
+
+                This setting does not control whether the cryptographic provider
+                is FIPS 140 certified. See
+                [fips_certified_provider](#server_ssl_front_end_fips_certified_provider)
+                for that setting.
                  
-                The FIPS 140 compliance level depends on the version of the 
-                cryptography provider in use. By default, this will be FIPS 140-3. 
-                If version 8 of the cryptography provider is used, due to TLS 1.1 
+                The FIPS 140 compliance level depends on the version of the
+                cryptography provider in use. By default, this will be FIPS 140-3.
+                If version 8 of the cryptography provider is used, due to TLS 1.1
                 or earlier being enabled, this will be FIPS 140-2.
   
-                If this setting is not specified, the [SSL setting](#server_ssl) will 
+                If this setting is not specified, the [SSL setting](#server_ssl) will
+                be used.
+              type: boolean
+              x-required: false
+
+            fips_certified_provider:
+              description: >
+                A boolean which indicates whether the FIPS 140 certified
+                cryptographic provider is used when communicating with clients.
+                This setting only has an effect when `fips_processing` is
+                enabled for the front end. If set to `false`, the cryptographic
+                provider used will not be FIPS 140 certified.
+
+                If this setting is not specified, the [SSL setting](#server_ssl) will
                 be used.
               type: boolean
               x-required: false
@@ -373,16 +393,37 @@ server:
 
             fips_processing:
               description: >
-                A boolean which indicates whether FIPS 140 certified cryptography
-                providers should be used for communication with protected 
-                applications.
+                A boolean which indicates whether FIPS 140 processing is enabled
+                for communication with protected applications. When enabled,
+                FIPS 140 approved algorithms are used, and other
+                parameters, such as the minimum key sizes, are restricted to
+                FIPS 140 requirements.
+
+                This setting does not control whether the cryptographic provider
+                is FIPS 140 certified. See
+                [fips_certified_provider](#server_ssl_applications_fips_certified_provider)
+                for that setting.
                  
-                The FIPS 140 compliance level depends on the version of the 
-                cryptography provider in use. By default, this will be FIPS 140-3. 
-                If version 8 of the cryptography provider is used, due to TLS 1.1 
+                The FIPS 140 compliance level depends on the version of the
+                cryptography provider in use. By default, this will be FIPS 140-3.
+                If version 8 of the cryptography provider is used, due to TLS 1.1
                 or earlier being enabled, this will be FIPS 140-2.
       
-                If this setting is not specified, the [SSL setting](#server_ssl) will 
+                If this setting is not specified, the [SSL setting](#server_ssl) will
+                be used.
+              type: boolean
+              x-required: false
+
+            fips_certified_provider:
+              description: >
+                A boolean which indicates whether the FIPS 140 certified
+                cryptographic provider is used for communication with protected
+                applications. This setting only has an effect when
+                `fips_processing` is enabled for applications. If set to
+                `false`, the cryptographic provider used will not be FIPS 140
+                certified.
+
+                If this setting is not specified, the [SSL setting](#server_ssl) will
                 be used.
               type: boolean
               x-required: false
@@ -481,10 +522,17 @@ server:
 
         fips_processing:
           description: >
-            A boolean which indicates whether FIPS 140 certified cryptography
-            providers should be used.
+            A boolean which indicates whether FIPS 140 processing is enabled.
+            When enabled, FIPS 140 approved algorithms are used, and
+            other parameters, such as the minimum key sizes, are restricted to
+            FIPS 140 requirements.
+
+            This setting does not control whether the cryptographic provider
+            is FIPS 140 certified. See
+            [fips_certified_provider](#server_ssl_fips_certified_provider)
+            for that setting.
              
-            The FIPS 140 compliance level depends on the version of the 
+            The FIPS 140 compliance level depends on the version of the
             cryptography provider in use. By default, this will be FIPS 140-3. 
             If version 8 of the cryptography provider is used, due to TLS 1.1 
             or earlier being enabled, this will be FIPS 140-2.
@@ -493,6 +541,19 @@ server:
             or [Applications](#server_ssl_applications)
           type: boolean
           default: false
+          x-required: false
+
+        fips_certified_provider:
+          description: >
+            A boolean which indicates whether the FIPS 140 certified
+            cryptographic provider is used. This setting only has an effect
+            when FIPS 140 processing is enabled. If set to `false`, the
+            cryptographic provider used will not be FIPS 140 certified.
+
+            This setting can be overridden for the [Front End](#server_ssl_front_end)
+            or [Applications](#server_ssl_applications)
+          type: boolean
+          default: true
           x-required: false
         
         trust_certificates:
@@ -636,7 +697,7 @@ server:
             Specifies the configuration for distributed sessions using a
             Redis environment.
 
-            Redis collections are defined using the services/redis[] entry.
+            Redis collections are defined using the `services/redis[]` entry.
 
           type: object
           properties:
@@ -928,7 +989,7 @@ server:
                 two worker threads. If more than the max value are in use,
                 the daemon will immediately close the WebSocket even if the
                 WebSocket upgrade request to the application succeeded. The
-                WebSocket threads operate independently from the server:worker_threads
+                WebSocket threads operate independently from the `server/worker_threads`
                 entry.
               type: number
               minimum: 0
@@ -1066,20 +1127,20 @@ server:
 
         | `language_code` | Language              |
         |-----------------|-----------------------|
-        | pt              | Brazilian Portuguese  |
-        | cs              | Czech                 |
-        | zh_CN           | Chinese (Simplified)  |
-        | zh_TW           | Chinese (Traditional) |
-        | C               | English               |
-        | fr              | French                |
-        | de              | German                |
-        | hu              | Hungarian             |
-        | it              | Italian               |
-        | ja              | Japanese              |
-        | ko              | Korean                |
-        | pl              | Polish                |
-        | es              | Spanish               |
-        | ru              | Russian               |
+        | `pt`            | Brazilian Portuguese  |
+        | `cs`            | Czech                 |
+        | `zh_CN`         | Chinese (Simplified)  |
+        | `zh_TW`         | Chinese (Traditional) |
+        | `C`             | English               |
+        | `fr`            | French                |
+        | `de`            | German                |
+        | `hu`            | Hungarian             |
+        | `it`            | Italian               |
+        | `ja`            | Japanese              |
+        | `ko`            | Korean                |
+        | `pl`            | Polish                |
+        | `es`            | Spanish               |
+        | `ru`            | Russian               |
 
         #### page_name
 
@@ -1088,13 +1149,13 @@ server:
 
         | `page_name`           |
         |-----------------------|
-        | help                  |
-        | login_success         |
-        | logout                |
-        | oidc_fragment         |
-        | ratelimit             |
-        | redirect              |
-        | temp_cache_response |
+        | `help`                |
+        | `login_success`       |
+        | `logout`              |
+        | `oidc_fragment`       |
+        | `ratelimit`           |
+        | `redirect`            |
+        | `temp_cache_response` |
 
         #### response_code
 
@@ -1168,20 +1229,20 @@ server:
 
         | `language_code` | Language              |
         |-----------------|-----------------------|
-        | pt              | Brazilian Portuguese  |
-        | cs              | Czech                 |
-        | zh_CN           | Chinese (Simplified)  |
-        | zh_TW           | Chinese (Traditional) |
-        | C               | English               |
-        | fr              | French                |
-        | de              | German                |
-        | hu              | Hungarian             |
-        | it              | Italian               |
-        | ja              | Japanese              |
-        | ko              | Korean                |
-        | pl              | Polish                |
-        | es              | Spanish               |
-        | ru              | Russian               |
+        | `pt`            | Brazilian Portuguese  |
+        | `cs`            | Czech                 |
+        | `zh_CN`         | Chinese (Simplified)  |
+        | `zh_TW`         | Chinese (Traditional) |
+        | `C`             | English               |
+        | `fr`            | French                |
+        | `de`            | German                |
+        | `hu`            | Hungarian             |
+        | `it`            | Italian               |
+        | `ja`            | Japanese              |
+        | `ko`            | Korean                |
+        | `pl`            | Polish                |
+        | `es`            | Spanish               |
+        | `ru`            | Russian               |
 
         #### error_code
 
@@ -1195,14 +1256,14 @@ server:
 
         | `error_code` | Default `response_code` | Description             |
         |--------------|-------------------------|-------------------------|
-        | 38cf0420     | 301                     | Moved Permanently       |
-        | 38cf0421     | 302                     | Moved Temporarily       |
-        | 38cf0427     | 403                     | Forbidden               |
-        | 38cf0428     | 404                     | Not Found               |
-        | 38cf04c6     | 500                     | Server Not Responding   |
-        | 38cf04d7     | 500                     | Server Not Responding   |
-        | 38cf08cc     | 403                     | Forbidden (Time based)  |
-        | default      | 400                     | Any other error code    |
+        | `38cf0420`   | 301                     | Moved Permanently       |
+        | `38cf0421`   | 302                     | Moved Temporarily       |
+        | `38cf0427`   | 403                     | Forbidden               |
+        | `38cf0428`   | 404                     | Not Found               |
+        | `38cf04c6`   | 500                     | Server Not Responding   |
+        | `38cf04d7`   | 500                     | Server Not Responding   |
+        | `38cf08cc`   | 403                     | Forbidden (Time based)  |
+        | `default`    | 400                     | Any other error code    |
 
         #### mime_type
 
@@ -1294,26 +1355,26 @@ server:
 
         The first language in the list will be treated as the default language. The default language will be used if none of the languages contained in the accept-language HTTP header have been enabled.
 
-        If this entry is not defined, all languages will be enabled with English (C) set as the default.
+        If this entry is not defined, all languages will be enabled with English (`C`) set as the default.
 
         #### language codes
 
         | `language code` | Language              |
         |-----------------|-----------------------|
-        | pt              | Brazilian Portuguese  |
-        | cs              | Czech                 |
-        | zh_CN           | Chinese (Simplified)  |
-        | zh_TW           | Chinese (Traditional) |
-        | C               | English               |
-        | fr              | French                |
-        | de              | German                |
-        | hu              | Hungarian             |
-        | it              | Italian               |
-        | ja              | Japanese              |
-        | ko              | Korean                |
-        | pl              | Polish                |
-        | es              | Spanish               |
-        | ru              | Russian               |
+        | `pt`            | Brazilian Portuguese  |
+        | `cs`            | Czech                 |
+        | `zh_CN`         | Chinese (Simplified)  |
+        | `zh_TW`         | Chinese (Traditional) |
+        | `C`             | English               |
+        | `fr`            | French                |
+        | `de`            | German                |
+        | `hu`            | Hungarian             |
+        | `it`            | Italian               |
+        | `ja`            | Japanese              |
+        | `ko`            | Korean                |
+        | `pl`            | Polish                |
+        | `es`            | Spanish               |
+        | `ru`            | Russian               |
       x-examples:
         - server:
             enabled_languages:
@@ -1420,15 +1481,15 @@ server:
 
             where:
 
-            | Element | Description |
-            | ------- | ----------- |
-            | + | Indicates that this attribute should be added to the response. |
-            | - | Indicates that this attribute should not be added to the response. |
-            | &lt;attribute-name&gt; | The name of the credential attribute, which can also contain pattern matching characters (i.e. * ?). |
+            | Element            | Description |
+            | ------------------ | ----------- |
+            | `+`                | Indicates that this attribute should be added to the response. |
+            | `-`                | Indicates that this attribute should not be added to the response. |
+            | `<attribute-name>` | The name of the credential attribute, which can also contain pattern matching characters (i.e. `*`, `?`). |
 
             For example the value `-AUTHENTICATION_LEVEL` indicates that the authentication level attribute should not be added to the response.
             When constructing a response each credential attribute will be evaluated against each rule in sequence until a match is found.
-            The corresponding code (+|-) will then be used to determine whether the credential attribute will be added to the response or not.
+            The corresponding code (`+`|`-`) will then be used to determine whether the credential attribute will be added to the response or not.
             If the attribute name does not match a configured rule it will, by default, be added to the response.
             The rule could alternatively contain the name of a single credential attribute whose value is used to define the attribute rules.
             In this scenario each individual rule in the attribute should be separated by a space character.
@@ -1465,7 +1526,7 @@ server:
               description: >
                 The rules which define the credential attributes which will be
                 included in the response data.  See the 
-                [Attributes Format](#attributes-format) table for a description
+                [Attributes Format](#server_local_applications_cred_viewer-attributes-format) table for a description
                 of the expected format.
               type: array
               items:
@@ -1543,15 +1604,15 @@ server:
 
     rate_limiting:
       description: |
-        Specifies the global configuration related to rate limiting. Rate limiting policies are defined using the policies/rate_limiting[] entry.
+        Specifies the global configuration related to rate limiting. Rate limiting policies are defined using the `policies/rate_limiting[]` entry.
 
         Additional rate limiting headers can also be enabled. The rate limiting response headers include:
 
-        | header | value  |
-        | -------|------- |
-        | X-Rate-Limit-Policy    | The name of the rate limiting policy which is closest to being hit. |
-        | X-Rate-Limit-Remaining | The number of requests left for the rate limiting policy in the current rate limit window. |
-        | X-Rate-Limit-Reset     | The time (UTC Epoch time) at which the rate limiting policy resets. |
+        | header                   | value  |
+        | ------------------------ | ------- |
+        | `X-Rate-Limit-Policy`    | The name of the rate limiting policy which is closest to being hit. |
+        | `X-Rate-Limit-Remaining` | The number of requests left for the rate limiting policy in the current rate limit window. |
+        | `X-Rate-Limit-Reset`     | The time (UTC Epoch time) at which the rate limiting policy resets. |
       x-examples:
         - server:
             rate_limiting:
@@ -1587,7 +1648,7 @@ server:
               description: >
                 Specify the name of a Redis collection which will be used for 
                 maintaining rate limiting data. Redis collections are defined
-                using the services/redis[] entry.
+                using the `services/redis[]` entry.
               type: string
             sync_window:
               description: >
@@ -1613,12 +1674,12 @@ server:
 
         The default policy inserts the following HTTP headers into all responses:
 
-        | header | value |
-        | -------|------- |
-        | x-frame-options | DENY |
-        | x-xss-protection | 1 |
-        | content-security-policy | default-src 'self'; frame-ancestors 'self'; form-action 'self'; |
-        | x-content-type-options | nosniff |
+        | header                    | value  |
+        | ------------------------- | ------ |
+        | `x-frame-options`         | `DENY` |
+        | `x-xss-protection`        | `1` |
+        | `content-security-policy` | `default-src 'self'; frame-ancestors 'self'; form-action 'self';` |
+        | `x-content-type-options`  | `nosniff` |
       x-examples:
         - server:
             content_security_policy: disabled

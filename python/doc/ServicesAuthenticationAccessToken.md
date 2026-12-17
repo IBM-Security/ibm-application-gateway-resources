@@ -2,7 +2,7 @@
 
 ## Description
 
-Uses an access token presented in the authorization header as a bearer token when communicating with the credential service.
+Uses an access token presented in the `Authorization` header as a bearer token when communicating with the credential service.
 
 
 ## Properties

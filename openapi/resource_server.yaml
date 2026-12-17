@@ -127,20 +127,20 @@ resource_server:
         Specifies the configuration information associated with the provision of identity information to the resource server.
 
         ### Encoding
-        | Type | Description |
-        | ---- | ----------- |
-        | utf8_bin | Unencoded UTF-8 data. This setting allows data to be transmitted without data loss, and the user does not need to URI-decode the data. |
-        | utf8_uri | URI encoded UTF-8 data. All white space and non-ASCII bytes are encoded %XY, where X and Y are hex values (0-F). |
-        | lcp_bin | Unencoded local code page data. Data loss can potentially occur with this mode. Use with caution. |
-        | lcp_uri | URI encoded local code page data. Any UTF-8 characters that cannot be converted to a local code page are converted to question marks (?). |
+        | Type       | Description |
+        | ---------- | ----------- |
+        | `utf8_bin` | Unencoded UTF-8 data. This setting allows data to be transmitted without data loss, and the user does not need to URI-decode the data. |
+        | `utf8_uri` | URI encoded UTF-8 data. All white space and non-ASCII bytes are encoded %XY, where X and Y are hex values (0-F). |
+        | `lcp_bin`  | Unencoded local code page data. Data loss can potentially occur with this mode. Use with caution. |
+        | `lcp_uri`  | URI encoded local code page data. Any UTF-8 characters that cannot be converted to a local code page are converted to question marks (`?`). |
 
         ### Basic Authentication Modes
-        | Mode    | Description |
-        | ------- | ----------- |
-        | filter  | The Authorization header, if provided by the client, will be removed before the resource request is forwarded to the resource server.  This is the default option if no option is specified. |
-        | supply  | A new Authorization header will be created by the gateway and forwarded to the resource server.  The Basic Authentication information contained in the header will consist of the name of the authenticated user, along with a static password.  Use the `password` YAML configuration entry to set the static password. |
-        | ignore  | The Authorization header, if provided by the client, will be forwarded to the resource server unchanged. |
-        | service | A new Authorization header will be constructed using a username and password retrieved from a configured credential service. See "services/credential" for more information about configuring a credential service. The YAML entries "service" and "resource_name" must be specified when using this mode. |
+        | Mode      | Description |
+        | --------- | ----------- |
+        | `filter`  | The `Authorization` header, if provided by the client, will be removed before the resource request is forwarded to the resource server.  This is the default option if no option is specified. |
+        | `supply`  | A new `Authorization` header will be created by the gateway and forwarded to the resource server.  The Basic Authentication information contained in the header will consist of the name of the authenticated user, along with a static password.  Use the `password` YAML configuration entry to set the static password. |
+        | `ignore`  | The `Authorization` header, if provided by the client, will be forwarded to the resource server unchanged. |
+        | `service` | A new `Authorization` header will be constructed using a username and password retrieved from a configured credential service. See `services/credential` for more information about configuring a credential service. The YAML entries `service` and `resource_name` must be specified when using this mode. |
 
 
       x-examples:
@@ -244,7 +244,7 @@ resource_server:
         encoding:
           description: >
             The encoding type to use for any identity headers passed to the
-            resource server. See the [Encoding](#encoding) table for a 
+            resource server. See the [Encoding](#resource_servers_identity_headers-encoding) table for a
             description of the available options.
           type: string
           default: utf8_uri
@@ -255,22 +255,18 @@ resource_server:
             - lcp_uri
 
         basic_auth:
-          description: >
-            Controls the basic authentication information, contained within
-            the Authorization header, that is passed to the resource server.
+          description: |
+            Controls the basic authentication information, contained within the `Authorization` header, that is passed to the resource server.
 
-            See the [Basic Authentication Modes](#basic-authentication-modes) 
-            table for a description of the available modes.
+            See the [Basic Authentication Modes](#resource_servers_identity_headers-basic-authentication-modes) table for a description of the available modes.
 
             Note that some modes require additional parameters:
 
-            - If the `mode` is `service`, the following entries must also be
-              provided:
+            - If the `mode` is `service`, the following entries must also be provided:
               - `service`
               - `resource_name`
 
-            - If the mode is `supply`, the following entry must also be
-              provided:
+            - If the mode is `supply`, the following entry must also be provided:
               - `password`
           type: object
           x-name: Basic Authentication
@@ -525,18 +521,18 @@ resource_server:
 
             ### Junction Cookie Positions
 
-            | **position** | Description |
-            | --------- | --------- |
-            | **inhead**     | The junction cookie is set in a JavaScript block within the `<head>` `</head>` tags of the page. This is required for HTML 4.01 compliance. |
-            | **trailer**    | The junction cookie is set in a JavaScript block that is appended to the end of the HTML page. |
-            | **httpheader** | The junction cookie is returned as a standard HTTP cookie in the HTTP response headers. |
+            | `position`   | Description |
+            | ------------ | --------- |
+            | `inhead`     | The junction cookie is set in a JavaScript block within the `<head>` `</head>` tags of the page. This is required for HTML 4.01 compliance. |
+            | `trailer`    | The junction cookie is set in a JavaScript block that is appended to the end of the HTML page. |
+            | `httpheader` | The junction cookie is returned as a standard HTTP cookie in the HTTP response headers. |
 
             ### Junction Cookie Versions
 
-            | **version** | Description |
-            | --------- | --------- |
-            | **onfocus**  | The JavaScript block will contain an onfocus event handler to ensure the correct junction cookie is used in a multiple-junction/multiple-browser-window scenario. |
-            | **xhtml10**  | The inserted JavaScript block is HTML 4.01 and XHTML 1.0 compliant. |
+            | `version`  | Description |
+            | ---------- | --------- |
+            | `onfocus`  | The JavaScript block will contain an onfocus event handler to ensure the correct junction cookie is used in a multiple-junction/multiple-browser-window scenario. |
+            | `xhtml10`  | The inserted JavaScript block is HTML 4.01 and XHTML 1.0 compliant. |
 
           type: object
           properties:
@@ -545,7 +541,7 @@ resource_server:
               description: >
                 Controls the position in which the `<script>` block will be
                 inserted. Refer to the 
-                [Junction Cookie Positions](#junction-cookie-positions) table 
+                [Junction Cookie Positions](#resource_servers_cookies_junction_cookie-junction-cookie-positions) table
                 above for an explanation of these values.
               type: string
               enum:
@@ -557,7 +553,7 @@ resource_server:
               description: >
                 Controls how the cookie is set. This option is only valid for
                 the `inhead` and `trailer` positions. Refer to the 
-                [Junction Cookie Versions](#junction-cookie-versions) table 
+                [Junction Cookie Versions](#resource_servers_cookies_junction_cookie-junction-cookie-versions) table
                 above for an explanation of these values.
               type: string
               enum:
@@ -773,11 +769,11 @@ resource_server:
 
     aliases:
       description: >
-        For virtual_host resource servers, the gateway selects the resource
+        For `virtual_host` resource servers, the gateway selects the resource
         server for a request based on the HTTP host header contained within
         the request.
 
-        The 'aliases' option can be used to specify additional aliased host
+        The `aliases` option can be used to specify additional aliased host
         headers which will be matched to this virtual host resource server.
 
         Multiple aliases can be specified for a resource server.
@@ -803,21 +799,21 @@ resource_server:
 
         Login form fields can be populated with data from three possible sources, indicated by the `source` field:
 
-        | Source | Usage |
-        | ------- | ------ |
-        | service | Data from the credential service will be used to populate this field. |
-        | attribute | A credential attribute value will be used to populate the field. |
-        | static | A static string will be used to populate this field. |
+        | `source`    | Usage |
+        | ----------- | ------ |
+        | `service`   | Data from the credential service will be used to populate this field. |
+        | `attribute` | A credential attribute value will be used to populate the field. |
+        | `static`    | A static string will be used to populate this field. |
 
         #### Login Form Field Values
 
         Depending on the type of `source` used, the usage of the `value` can differ.
 
-        | Source | Usage |
-        | ------- | ------- |
-        | service | The field from the credential service data to use. This can be either `username` or `password` |
-        | attribute | The name of a credential attribute for which the value of will be used to populate this field. |
-        | static | A static string literal which will be used to populate this field. |
+        | `value`     | Usage |
+        | ----------- | ------- |
+        | `service`   | The field from the credential service data to use. This can be either `username` or `password` |
+        | `attribute` | The name of a credential attribute for which the value of will be used to populate this field. |
+        | `static`    | A static string literal which will be used to populate this field. |
 
         In the below example:
         - Forms login will be attempted automatically on requests to the URL `authenticate/login`
@@ -947,7 +943,7 @@ resource_server:
                         form field.
 
                         See the 
-                        [Login Form Field Types](#login-form-field-types) table 
+                        [Login Form Field Types](#resource_servers_forms_login-login-form-field-types) table
                         for an explanation of the values.
                       type: string
                       enum:
@@ -960,7 +956,7 @@ resource_server:
                         source will be used to populate this form field.
 
                         See the 
-                        [Login Form Field Values](#login-form-field-values)
+                        [Login Form Field Values](#resource_servers_forms_login-login-form-field-values)
                         table for an explanation of the values.
                       type: string
               response_rules:
@@ -1383,11 +1379,11 @@ resource_server:
           x-required: false
           x-name: Key Agreement
         supported_groups:
-          description: >
-            Control which named groups to allow in the TLSv1.2 and 
-            TLSv1.3 key agreement. It is only used when `key_agreement`
-            is set to `custom`.
+          description: |
+            Control which named groups to allow in the TLSv1.2 and TLSv1.3 key agreement. It is only used when `key_agreement` is set to `custom`.
+            
             ### Supported Groups
+
               - `ECDHE_X25519MLKEM768`
               - `ECDHE_X25519`
               - `ECDHE_SecP256r1MLKEM768`
@@ -1398,8 +1394,11 @@ resource_server:
               - `ECDHE_X448`
               - `MLKEM768`
               - `MLKEM1024`
+            
             ### Supported Groups for TLSv1.3
+
             The following groups can only be configured when TLSv1.3 is enabled:
+
               - `ECDHE_X25519MLKEM768`
               - `ECDHE_SecP256r1MLKEM768`
               - `ECDHE_SecP384r1MLKEM1024`
@@ -1420,13 +1419,33 @@ resource_server:
           x-required: false
         fips_processing:
           description: >
-            A boolean which indicates whether FIPS 140 certified cryptography
-            providers should be used for communication with the protected 
-            application.
+            A boolean which indicates whether FIPS 140 processing is enabled
+            for communication with the protected application. When enabled,
+            FIPS 140 approved algorithms are used, and other parameters,
+            such as the minimum key sizes, are restricted to FIPS 140
+            requirements.
+
+            This setting does not control whether the cryptographic provider
+            is FIPS 140 certified. See
+            [fips_certified_provider](#resource_servers_ssl_fips_certified_provider)
+            for that setting.
              
-            The FIPS 140 compliance level depends on the version of the 
-            cryptography provider in use. By default, this will be FIPS 140-3. 
-            If version 8 of the cryptography provider is used, due to TLS 1.1 
+            The FIPS 140 compliance level depends on the version of the
+            cryptography provider in use. By default, this will be FIPS 140-3.
+            If version 8 of the cryptography provider is used, due to TLS 1.1
             or earlier being enabled, this will be FIPS 140-2.
+          type: boolean
+          x-required: false
+        fips_certified_provider:
+          description: >
+            A boolean which indicates whether the FIPS 140 certified
+            cryptographic provider is used for communication with the
+            protected application. This setting only has an effect when
+            `fips_processing` is enabled for this resource server. If set to
+            `false`, the cryptographic provider used will not be FIPS 140
+            certified.
+
+            If this setting is not specified, the value from the server
+            [applications SSL setting](#server_ssl_applications) will be used.
           type: boolean
           x-required: false

@@ -6,7 +6,7 @@ ci_oidc:
 
     ### Notice of Deprecation
 
-    This identity module is no longer preferred and will be removed in a future version. Use the [OIDC](../../yaml-identity/oidc) identity module.
+    This identity module is no longer preferred and will be removed in a future version. Use the [OIDC](#identity_oidc) identity module.
 
     When using the OIDC identity module, `discovery_endpoint` is given rather than `hostname`.
     
@@ -53,14 +53,14 @@ ci_oidc:
 
     | Element | Description |
     | ------- | ----------- |
-    | + | Indicates that this JSON data should be added to the credential. |
-    | - | Indicates that this JSON data should not be added to the credential. |
-    | &lt;json-data&gt; | The corresponding JSON data name, which can also contain pattern matching characters (i.e. * ?). |
+    | `+`           | Indicates that this JSON data should be added to the credential. |
+    | `-`           | Indicates that this JSON data should not be added to the credential. |
+    | `<json-data>` | The corresponding JSON data name, which can also contain pattern matching characters (i.e. `*`, `?`). |
 
-    For example the value "-access_token" indicates that the access_token should not be added to the credential.
+    For example the value `-access_token` indicates that the access_token should not be added to the credential.
 
     When a bearer token is received each JSON data element will be evaluated against each rule in sequence until a match is found.
-    The corresponding code (+|-) will then be used to determine whether the JSON data will be added to the credential or not.
+    The corresponding code (`+`|`-`) will then be used to determine whether the JSON data will be added to the credential or not.
     If the JSON data name does not match a configured rule it will by default be added to the credential.
 
     ### ID Token Attrs Format
@@ -71,16 +71,16 @@ ci_oidc:
 
     where:
 
-    | Element | Description |
-    | ------- | ----------- |
-    | + | Indicates that this claim should be added to the credential. |
-    | - | Indicates that this claim should not be added to the credential. |
-    | &lt;claim&gt; | The corresponding claim name, which can also contain pattern matching characters (i.e. * ?). |
+    | Element   | Description |
+    | --------- | ----------- |
+    | `+`       | Indicates that this claim should be added to the credential. |
+    | `-`       | Indicates that this claim should not be added to the credential. |
+    | `<claim>` | The corresponding claim name, which can also contain pattern matching characters (i.e. `*`, `?`). |
 
-    For example the value "-email" indicates that the email claim should not be added to the credential.
+    For example the value `-email` indicates that the `email` claim should not be added to the credential.
 
     When an ID token is received each claim will be evaluated against each rule in sequence until a match is found.
-    The corresponding code (+|-) will then be used to determine whether the claim will be added to the credential or not.
+    The corresponding code (`+`|`-`) will then be used to determine whether the claim will be added to the credential or not.
     If the claim name does not match a configured rule it will by default be added to the credential.
   x-examples:
     - identity:
@@ -127,8 +127,8 @@ ci_oidc:
         A formatted string which is used to construct the credential principal
         name from elements of the ID token. Claims can be added to the
         identity string, surrounded by `{}`, for example:
-          {iss}/{sub} - would construct a principal name like the following:
-          https://server.example.com/248289761001
+          `{iss}/{sub}` - would construct a principal name like the following:
+          `https://server.example.com/248289761001`
       type: string
       default: "{sub}"
 
@@ -144,7 +144,7 @@ ci_oidc:
     response_type:
       description: >
         The required response type for authentication responses. See the
-        [Response Type Values](#response-type-values) table for a description 
+        [Response Type Values](#identity_ci_oidc-response-type-values) table for a description
         of the available values.
       type: string
       enum:
@@ -206,7 +206,7 @@ ci_oidc:
       description: >
         A list of JSON data elements from the bearer token response which should be
         included or excluded in the credential as an extended attribute. See the
-        [Bearer Token Attrs Format](#bearer-token-attrs-format) table for a 
+        [Bearer Token Attrs Format](#identity_ci_oidc-bearer-token-attrs-format) table for a
         description of the expected format.
       type: array
       x-name: Bearer Token Attributes
@@ -220,7 +220,7 @@ ci_oidc:
       description: >
         A list of claims from the ID token response which should be included or excluded
         in the credential as an extended attribute. See the 
-        [ID Token Attrs Format](#id-token-attrs-format) table for a description 
+        [ID Token Attrs Format](#identity_ci_oidc-id-token-attrs-format) table for a description
         of the expected format.
       type: array
       x-name: ID Token Attributes

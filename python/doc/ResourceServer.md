@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **cookies** | [**ResourceServerCookies**](ResourceServerCookies.md) |  | [optional] 
 **mutual_auth** | [**ResourceServerMutualAuth**](ResourceServerMutualAuth.md) |  | [optional] 
 **servers** | [**list[ResourceServerServers]**](ResourceServerServers.md) | Specifies the location of the resource server that is being protected. This is an array type and multiple resource servers can be specified.  | [optional] 
-**aliases** | **list[str]** | For virtual_host resource servers, the gateway selects the resource server for a request based on the HTTP host header contained within the request. The &#39;aliases&#39; option can be used to specify additional aliased host headers which will be matched to this virtual host resource server. Multiple aliases can be specified for a resource server.  | [optional] 
+**aliases** | **list[str]** | For &#x60;virtual_host&#x60; resource servers, the gateway selects the resource server for a request based on the HTTP host header contained within the request. The &#x60;aliases&#x60; option can be used to specify additional aliased host headers which will be matched to this virtual host resource server. Multiple aliases can be specified for a resource server.  | [optional] 
 **forms_login** | [**ResourceServerFormsLogin**](ResourceServerFormsLogin.md) |  | [optional] 
 **health** | [**ResourceServerHealth**](ResourceServerHealth.md) |  | [optional] 
 **worker_threads** | [**ResourceServerWorkerThreads**](ResourceServerWorkerThreads.md) |  | [optional] 

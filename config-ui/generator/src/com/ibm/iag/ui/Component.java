@@ -1349,6 +1349,10 @@ public class Component {
             {
                 addValue = Constants.EVT;
                 defaultValue = nakedDefaultValue;
+                if(defaultValue.isEmpty())
+                {
+                    defaultValue = "false";
+                }
                 trueValue = "(" + jsonPath + " == true || " + jsonPath  + " == \"true\")";
             }
             else if("number".equalsIgnoreCase(type))
@@ -2185,27 +2189,9 @@ public class Component {
                 // Remove any doc links
                 if(line.indexOf("](") > -1)
                 {
-                    StringBuffer newLine = new StringBuffer();
-                    
                     // This is a link eg: [OIDC](./oidc)
                     // Need to strip the brackets and the link.
-                    String[] parts = line.split("\\]\\(");
-                    
-                    for(int i = 0; i < parts.length; i++)
-                    {
-                        String part = parts[i];
-                        if(i == 0 || (i % 2 == 0))
-                        {
-                            newLine.append(part.substring(0, part.lastIndexOf("[")));
-                            newLine.append(part.substring(part.lastIndexOf("[") + 1));
-                        }
-                        else
-                        {
-                            newLine.append(part.substring(part.indexOf(")") + 1));
-                        }
-                    }
-                    
-                    line = newLine.toString();
+                    line = line.replaceAll("\\[([^\\]]+)\\]\\([^)]+\\)", "$1");
                 }
                 
                 // Enclose examples in a div

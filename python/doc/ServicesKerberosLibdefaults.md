@@ -2,7 +2,7 @@
 
 ## Description
 
-Advanced additional properties to be added to the Kerberos library configuration. These properties correspond to the properties in the [libdefaults] section of krb5.conf.
+Advanced additional properties to be added to the Kerberos library configuration. These properties correspond to the properties in the `[libdefaults]` section of `krb5.conf`.
 
 
 ## Properties

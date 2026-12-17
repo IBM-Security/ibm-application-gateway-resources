@@ -3,7 +3,7 @@
 ## Description
 
 Specifies the configuration for distributed sessions using a Redis environment.
-Redis collections are defined using the services/redis[] entry.
+Redis collections are defined using the `services/redis[]` entry.
 
 
 ## Properties

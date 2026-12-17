@@ -22,20 +22,20 @@ When a language other than English or French is requested, the page will fall ba
 
 | `language_code` | Language              |
 |-----------------|-----------------------|
-| pt              | Brazilian Portuguese  |
-| cs              | Czech                 |
-| zh_CN           | Chinese (Simplified)  |
-| zh_TW           | Chinese (Traditional) |
-| C               | English               |
-| fr              | French                |
-| de              | German                |
-| hu              | Hungarian             |
-| it              | Italian               |
-| ja              | Japanese              |
-| ko              | Korean                |
-| pl              | Polish                |
-| es              | Spanish               |
-| ru              | Russian               |
+| `pt`            | Brazilian Portuguese  |
+| `cs`            | Czech                 |
+| `zh_CN`         | Chinese (Simplified)  |
+| `zh_TW`         | Chinese (Traditional) |
+| `C`             | English               |
+| `fr`            | French                |
+| `de`            | German                |
+| `hu`            | Hungarian             |
+| `it`            | Italian               |
+| `ja`            | Japanese              |
+| `ko`            | Korean                |
+| `pl`            | Polish                |
+| `es`            | Spanish               |
+| `ru`            | Russian               |
 
 #### error_code
 
@@ -49,14 +49,14 @@ This part of filename is optional and the default value will be used if no respo
 
 | `error_code` | Default `response_code` | Description             |
 |--------------|-------------------------|-------------------------|
-| 38cf0420     | 301                     | Moved Permanently       |
-| 38cf0421     | 302                     | Moved Temporarily       |
-| 38cf0427     | 403                     | Forbidden               |
-| 38cf0428     | 404                     | Not Found               |
-| 38cf04c6     | 500                     | Server Not Responding   |
-| 38cf04d7     | 500                     | Server Not Responding   |
-| 38cf08cc     | 403                     | Forbidden (Time based)  |
-| default      | 400                     | Any other error code    |
+| `38cf0420`   | 301                     | Moved Permanently       |
+| `38cf0421`   | 302                     | Moved Temporarily       |
+| `38cf0427`   | 403                     | Forbidden               |
+| `38cf0428`   | 404                     | Not Found               |
+| `38cf04c6`   | 500                     | Server Not Responding   |
+| `38cf04d7`   | 500                     | Server Not Responding   |
+| `38cf08cc`   | 403                     | Forbidden (Time based)  |
+| `default`    | 400                     | Any other error code    |
 
 #### mime_type
 
