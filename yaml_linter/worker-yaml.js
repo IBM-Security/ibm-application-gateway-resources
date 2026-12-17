@@ -1951,6 +1951,18 @@ const schema = {
           },
         ],
         sni: "string",
+        ssl: {
+          fips_certified_provider: true,
+          fips_processing: true,
+          key_agreement: "string",
+          supported_groups: [
+            "string",
+          ],
+          tlsv10: true,
+          tlsv11: true,
+          tlsv12: true,
+          tlsv13: true,
+        },
         stateful: true,
         transparent_path: true,
         virtual_host: "string",
@@ -2073,6 +2085,8 @@ const schema = {
       },
       ssl: {
         applications: {
+          fips_certified_provider: true,
+          fips_processing: true,
           key_agreement: "string",
           supported_groups: [
             "string",
@@ -2085,10 +2099,14 @@ const schema = {
         ciphers: [
           "string",
         ],
+        fips_certified_provider: true,
+        fips_processing: true,
         front_end: {
           certificate: [
             "string",
           ],
+          fips_certified_provider: true,
+          fips_processing: true,
           key_agreement: "string",
           sni: [
             {
@@ -2565,6 +2583,14 @@ const schema = {
           validateEntry(op, "resource_servers[i].servers[i2].uuid", "string", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "resource_servers[i].servers[i2].virtual_host", "string", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "resource_servers[i].sni", "string", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "resource_servers[i].ssl.fips_certified_provider", "boolean", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "resource_servers[i].ssl.fips_processing", "boolean", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "resource_servers[i].ssl.key_agreement", "string", editorText, ["hybrid-pqc-supported","nonhybrid-pqc-supported","provider-default","custom"], 0, false, 0, false, annots);
+          validateEntry(op, "resource_servers[i].ssl.supported_groups[i2]", "string", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "resource_servers[i].ssl.tlsv10", "boolean", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "resource_servers[i].ssl.tlsv11", "boolean", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "resource_servers[i].ssl.tlsv12", "boolean", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "resource_servers[i].ssl.tlsv13", "boolean", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "resource_servers[i].stateful", "boolean", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "resource_servers[i].transparent_path", "boolean", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "resource_servers[i].virtual_host", "string", editorText, [], 0, false, 0, false, annots);
@@ -2628,6 +2654,8 @@ const schema = {
           validateEntry(op, "server.session.redis.concurrent_sessions.user_identity_attribute_name", "string", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "server.session.redis.enabled", "boolean", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "server.session.timeout", "number", editorText, [], 0, true, -1, false, annots);
+          validateEntry(op, "server.ssl.applications.fips_certified_provider", "boolean", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "server.ssl.applications.fips_processing", "boolean", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "server.ssl.applications.key_agreement", "string", editorText, ["hybrid-pqc-supported","nonhybrid-pqc-supported","provider-default","custom"], 0, false, 0, false, annots);
           validateEntry(op, "server.ssl.applications.supported_groups[i]", "string", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "server.ssl.applications.tlsv10", "boolean", editorText, [], 0, false, 0, false, annots);
@@ -2635,7 +2663,11 @@ const schema = {
           validateEntry(op, "server.ssl.applications.tlsv12", "boolean", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "server.ssl.applications.tlsv13", "boolean", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "server.ssl.ciphers[i]", "string", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "server.ssl.fips_certified_provider", "boolean", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "server.ssl.fips_processing", "boolean", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "server.ssl.front_end.certificate[i]", "string", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "server.ssl.front_end.fips_certified_provider", "boolean", editorText, [], 0, false, 0, false, annots);
+          validateEntry(op, "server.ssl.front_end.fips_processing", "boolean", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "server.ssl.front_end.key_agreement", "string", editorText, ["hybrid-pqc-supported","nonhybrid-pqc-supported","provider-default","custom"], 0, false, 0, false, annots);
           validateEntry(op, "server.ssl.front_end.sni[i].certificate[i2]", "string", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "server.ssl.front_end.sni[i].hostname", "string", editorText, [], 0, false, 0, false, annots);
@@ -2703,7 +2735,7 @@ const schema = {
           validateEntry(op, "services.redis.collections[i].servers[i2].username", "string", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "services.redis.default_collection", "string", editorText, [], 0, false, 0, false, annots);
           validateEntry(op, "services.redis.key_prefix", "string", editorText, [], 0, false, 0, false, annots);
-          validateEntry(op, "version", "string", editorText, ["19.12","20.01","20.04","20.07","20.09","20.12","21.02","21.04","21.06","21.09","21.12","22.07","23.04","23.1","24.03","24.06","24.09","24.12","25.03","25.06","25.09","25.12","26.03","26.06","26.09"], 0, false, 0, false, annots);
+          validateEntry(op, "version", "string", editorText, ["19.12","20.01","20.04","20.07","20.09","20.12","21.02","21.04","21.06","21.09","21.12","22.07","23.04","23.1","24.03","24.06","24.09","24.12","25.03","25.06","25.09","25.12","26.03","26.06","26.09","26.12"], 0, false, 0, false, annots);
 
       }
 

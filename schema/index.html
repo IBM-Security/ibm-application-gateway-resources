@@ -52,7 +52,7 @@
     <a href="#version" onclick="anchorLink('version')">version</a></div><span class="badge badge-dark value-type">Type: enum (of number)</span><br/>
 <div class="enum-value" id="version_enum">
             <h4>Must be one of:</h4>
-            <ul class="list-group"><li class="list-group-item enum-item">19.12</li><li class="list-group-item enum-item">20.01</li><li class="list-group-item enum-item">20.04</li><li class="list-group-item enum-item">20.07</li><li class="list-group-item enum-item">20.09</li><li class="list-group-item enum-item">20.12</li><li class="list-group-item enum-item">21.02</li><li class="list-group-item enum-item">21.04</li><li class="list-group-item enum-item">21.06</li><li class="list-group-item enum-item">21.09</li><li class="list-group-item enum-item">21.12</li><li class="list-group-item enum-item">22.07</li><li class="list-group-item enum-item">23.04</li><li class="list-group-item enum-item">23.1</li><li class="list-group-item enum-item">24.03</li><li class="list-group-item enum-item">24.06</li><li class="list-group-item enum-item">24.09</li><li class="list-group-item enum-item">24.12</li><li class="list-group-item enum-item">25.03</li><li class="list-group-item enum-item">25.06</li><li class="list-group-item enum-item">25.09</li><li class="list-group-item enum-item">25.12</li><li class="list-group-item enum-item">26.03</li><li class="list-group-item enum-item">26.06</li><li class="list-group-item enum-item">26.09</li></ul>
+            <ul class="list-group"><li class="list-group-item enum-item">19.12</li><li class="list-group-item enum-item">20.01</li><li class="list-group-item enum-item">20.04</li><li class="list-group-item enum-item">20.07</li><li class="list-group-item enum-item">20.09</li><li class="list-group-item enum-item">20.12</li><li class="list-group-item enum-item">21.02</li><li class="list-group-item enum-item">21.04</li><li class="list-group-item enum-item">21.06</li><li class="list-group-item enum-item">21.09</li><li class="list-group-item enum-item">21.12</li><li class="list-group-item enum-item">22.07</li><li class="list-group-item enum-item">23.04</li><li class="list-group-item enum-item">23.1</li><li class="list-group-item enum-item">24.03</li><li class="list-group-item enum-item">24.06</li><li class="list-group-item enum-item">24.09</li><li class="list-group-item enum-item">24.12</li><li class="list-group-item enum-item">25.03</li><li class="list-group-item enum-item">25.06</li><li class="list-group-item enum-item">25.09</li><li class="list-group-item enum-item">25.12</li><li class="list-group-item enum-item">26.03</li><li class="list-group-item enum-item">26.06</li><li class="list-group-item enum-item">26.09</li><li class="list-group-item enum-item">26.12</li></ul>
             </div>
         
 
@@ -489,7 +489,7 @@ oYpkxULIexyLR2wUl+mz6Nfki8Pd23Fv0buZZxAuh+Cq1A677NTZwmcWcWN9+MBBVJaISNM0uIVd33/n
 </tbody>
 </table>
 
-<p>The client IP address of a request will be evaluated against each rule in sequence until a match is found.  The corresponding code (+|-) will then be used to determine whether the client connection is accepted.  If the client IP matches no configured rules the client connection will be accepted.</p>
+<p>The client IP address of a request will be evaluated against each rule in sequence until a match is found.  The corresponding code (<code>+</code>|<code>-</code>) will then be used to determine whether the client connection is accepted.  If the client IP matches no configured rules the client connection will be accepted.</p>
 
         </div>
         <div>
@@ -1487,8 +1487,8 @@ If custom is specified, the <code>supported_groups</code> configuration  must sp
 For a list of valid ciphers, see:</p>
 
 <ul>
-<li><a href="#supported-groups">Supported Groups</a></li>
-<li><a href="#supported-groups-for-tlsv13">Supported Groups for TLSv1.3</a></li>
+<li><a href="#server_ssl_front_end_supported_groups-supported-groups">Supported Groups</a></li>
+<li><a href="#server_ssl_front_end_supported_groups-supported-groups-for-tlsv13">Supported Groups for TLSv1.3</a></li>
 </ul>
 
         </div>
@@ -1553,10 +1553,11 @@ For a list of valid ciphers, see:</p>
         </svg>
     <a href="#server_ssl_front_end_fips_processing" onclick="anchorLink('server_ssl_front_end_fips_processing')">fips_processing</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
 <div class="description collapse" id="collapseDescription_server_ssl_front_end_fips_processing">
-            <p>A boolean which indicates whether FIPS 140 certified cryptography providers should be used when communicating with clients.</p>
+            <p>A boolean which indicates whether FIPS 140 processing is enabled when communicating with clients. When enabled, FIPS 140 approved algorithms are used, and other parameters, such as the minimum key sizes, are restricted to FIPS 140 requirements.<br />
+This setting does not control whether the cryptographic provider is FIPS 140 certified. See <a href="#server_ssl_front_end_fips_certified_provider">fips<em>certified</em>provider</a> for that setting.</p>
 
-<p>The FIPS 140 compliance level depends on the version of the  cryptography provider in use. By default, this will be FIPS 140-3.  If version 8 of the cryptography provider is used, due to TLS 1.1  or earlier being enabled, this will be FIPS 140-2.<br />
-If this setting is not specified, the <a href="#server_ssl">SSL setting</a> will  be used.</p>
+<p>The FIPS 140 compliance level depends on the version of the cryptography provider in use. By default, this will be FIPS 140-3. If version 8 of the cryptography provider is used, due to TLS 1.1 or earlier being enabled, this will be FIPS 140-2.<br />
+If this setting is not specified, the <a href="#server_ssl">SSL setting</a> will be used.</p>
 
         </div>
         <div>
@@ -1564,6 +1565,62 @@ If this setting is not specified, the <a href="#server_ssl">SSL setting</a> will
                aria-expanded="false" aria-controls="collapseDescriptionserver_ssl_front_end_fips_processing"
             ></a>
         </div>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionserver_ssl_front_end_fips_certified_provider">
+    <div class="card">
+        <div class="card-header" id="headingserver_ssl_front_end_fips_certified_provider">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#server_ssl_front_end_fips_certified_provider"
+                        aria-expanded="" aria-controls="server_ssl_front_end_fips_certified_provider" onclick="setAnchor('#server_ssl_front_end_fips_certified_provider')"><span class="property-name">fips_certified_provider</span></button>
+            </h2>
+        </div>
+
+        <div id="server_ssl_front_end_fips_certified_provider"
+             class="collapse property-definition-div" aria-labelledby="headingserver_ssl_front_end_fips_certified_provider"
+             data-parent="#accordionserver_ssl_front_end_fips_certified_provider">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#server" onclick="anchorLink('server')">server</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#server_ssl" onclick="anchorLink('server_ssl')">ssl</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#server_ssl_front_end" onclick="anchorLink('server_ssl_front_end')">front_end</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#server_ssl_front_end_fips_certified_provider" onclick="anchorLink('server_ssl_front_end_fips_certified_provider')">fips_certified_provider</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
+<span class="description"><p>A boolean which indicates whether the FIPS 140 certified cryptographic provider is used when communicating with clients. This setting only has an effect when <code>fips_processing</code> is enabled for the front end. If set to <code>false</code>, the cryptographic provider used will not be FIPS 140 certified.<br />
+If this setting is not specified, the <a href="#server_ssl">SSL setting</a> will be used.</p>
+</span>
         
 
         
@@ -2104,10 +2161,11 @@ For a list of valid ciphers, see:</p>
         </svg>
     <a href="#server_ssl_applications_fips_processing" onclick="anchorLink('server_ssl_applications_fips_processing')">fips_processing</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
 <div class="description collapse" id="collapseDescription_server_ssl_applications_fips_processing">
-            <p>A boolean which indicates whether FIPS 140 certified cryptography providers should be used for communication with protected  applications.</p>
+            <p>A boolean which indicates whether FIPS 140 processing is enabled for communication with protected applications. When enabled, FIPS 140 approved algorithms are used, and other parameters, such as the minimum key sizes, are restricted to FIPS 140 requirements.<br />
+This setting does not control whether the cryptographic provider is FIPS 140 certified. See <a href="#server_ssl_applications_fips_certified_provider">fips<em>certified</em>provider</a> for that setting.</p>
 
-<p>The FIPS 140 compliance level depends on the version of the  cryptography provider in use. By default, this will be FIPS 140-3.  If version 8 of the cryptography provider is used, due to TLS 1.1  or earlier being enabled, this will be FIPS 140-2.<br />
-If this setting is not specified, the <a href="#server_ssl">SSL setting</a> will  be used.</p>
+<p>The FIPS 140 compliance level depends on the version of the cryptography provider in use. By default, this will be FIPS 140-3. If version 8 of the cryptography provider is used, due to TLS 1.1 or earlier being enabled, this will be FIPS 140-2.<br />
+If this setting is not specified, the <a href="#server_ssl">SSL setting</a> will be used.</p>
 
         </div>
         <div>
@@ -2115,6 +2173,62 @@ If this setting is not specified, the <a href="#server_ssl">SSL setting</a> will
                aria-expanded="false" aria-controls="collapseDescriptionserver_ssl_applications_fips_processing"
             ></a>
         </div>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionserver_ssl_applications_fips_certified_provider">
+    <div class="card">
+        <div class="card-header" id="headingserver_ssl_applications_fips_certified_provider">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#server_ssl_applications_fips_certified_provider"
+                        aria-expanded="" aria-controls="server_ssl_applications_fips_certified_provider" onclick="setAnchor('#server_ssl_applications_fips_certified_provider')"><span class="property-name">fips_certified_provider</span></button>
+            </h2>
+        </div>
+
+        <div id="server_ssl_applications_fips_certified_provider"
+             class="collapse property-definition-div" aria-labelledby="headingserver_ssl_applications_fips_certified_provider"
+             data-parent="#accordionserver_ssl_applications_fips_certified_provider">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#server" onclick="anchorLink('server')">server</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#server_ssl" onclick="anchorLink('server_ssl')">ssl</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#server_ssl_applications" onclick="anchorLink('server_ssl_applications')">applications</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#server_ssl_applications_fips_certified_provider" onclick="anchorLink('server_ssl_applications_fips_certified_provider')">fips_certified_provider</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
+<span class="description"><p>A boolean which indicates whether the FIPS 140 certified cryptographic provider is used for communication with protected applications. This setting only has an effect when <code>fips_processing</code> is enabled for applications. If set to <code>false</code>, the cryptographic provider used will not be FIPS 140 certified.<br />
+If this setting is not specified, the <a href="#server_ssl">SSL setting</a> will be used.</p>
+</span>
         
 
         
@@ -2357,9 +2471,10 @@ For a list of valid ciphers, see:</p>
         </svg>
     <a href="#server_ssl_fips_processing" onclick="anchorLink('server_ssl_fips_processing')">fips_processing</a></div><span class="badge badge-dark value-type">Type: boolean</span> <span class="badge badge-success default-value">Default: false</span><br/>
 <div class="description collapse" id="collapseDescription_server_ssl_fips_processing">
-            <p>A boolean which indicates whether FIPS 140 certified cryptography providers should be used.</p>
+            <p>A boolean which indicates whether FIPS 140 processing is enabled. When enabled, FIPS 140 approved algorithms are used, and other parameters, such as the minimum key sizes, are restricted to FIPS 140 requirements.<br />
+This setting does not control whether the cryptographic provider is FIPS 140 certified. See <a href="#server_ssl_fips_certified_provider">fips<em>certified</em>provider</a> for that setting.</p>
 
-<p>The FIPS 140 compliance level depends on the version of the  cryptography provider in use. By default, this will be FIPS 140-3.  If version 8 of the cryptography provider is used, due to TLS 1.1  or earlier being enabled, this will be FIPS 140-2.<br />
+<p>The FIPS 140 compliance level depends on the version of the cryptography provider in use. By default, this will be FIPS 140-3.  If version 8 of the cryptography provider is used, due to TLS 1.1  or earlier being enabled, this will be FIPS 140-2.<br />
 This setting can be overridden for the <a href="#server_ssl_front_end">Front End</a> or <a href="#server_ssl_applications">Applications</a></p>
 
         </div>
@@ -2368,6 +2483,55 @@ This setting can be overridden for the <a href="#server_ssl_front_end">Front End
                aria-expanded="false" aria-controls="collapseDescriptionserver_ssl_fips_processing"
             ></a>
         </div>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionserver_ssl_fips_certified_provider">
+    <div class="card">
+        <div class="card-header" id="headingserver_ssl_fips_certified_provider">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#server_ssl_fips_certified_provider"
+                        aria-expanded="" aria-controls="server_ssl_fips_certified_provider" onclick="setAnchor('#server_ssl_fips_certified_provider')"><span class="property-name">fips_certified_provider</span></button>
+            </h2>
+        </div>
+
+        <div id="server_ssl_fips_certified_provider"
+             class="collapse property-definition-div" aria-labelledby="headingserver_ssl_fips_certified_provider"
+             data-parent="#accordionserver_ssl_fips_certified_provider">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#server" onclick="anchorLink('server')">server</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#server_ssl" onclick="anchorLink('server_ssl')">ssl</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#server_ssl_fips_certified_provider" onclick="anchorLink('server_ssl_fips_certified_provider')">fips_certified_provider</a></div><span class="badge badge-dark value-type">Type: boolean</span> <span class="badge badge-success default-value">Default: true</span><br/>
+<span class="description"><p>A boolean which indicates whether the FIPS 140 certified cryptographic provider is used. This setting only has an effect when FIPS 140 processing is enabled. If set to <code>false</code>, the cryptographic provider used will not be FIPS 140 certified.<br />
+This setting can be overridden for the <a href="#server_ssl_front_end">Front End</a> or <a href="#server_ssl_applications">Applications</a></p>
+</span>
         
 
         
@@ -3010,7 +3174,7 @@ This setting can be overridden for the <a href="#server_ssl_front_end">Front End
         </svg>
     <a href="#server_session_redis" onclick="anchorLink('server_session_redis')">redis</a></div><span class="badge badge-dark value-type">Type: object</span><br/>
 <span class="description"><p>Specifies the configuration for distributed sessions using a Redis environment.<br />
-Redis collections are defined using the services/redis[] entry.</p>
+Redis collections are defined using the <code>services/redis[]</code> entry.</p>
 </span>
         
 
@@ -4295,7 +4459,7 @@ By default, the login<em>time</em>window is set to zero, which means that every 
             />
         </svg>
     <a href="#server_websocket_worker_threads_max" onclick="anchorLink('server_websocket_worker_threads_max')">max</a></div><span class="badge badge-dark value-type">Type: number</span> <span class="badge badge-success default-value">Default: 0</span><br/>
-<span class="description"><p>The maximum number of threads which will be used used to proxy WebSocket connections through the gateway. A value of zero will cause WebSockets to be blocked. Each WebSocket connection will require two worker threads. If more than the max value are in use, the daemon will immediately close the WebSocket even if the WebSocket upgrade request to the application succeeded. The WebSocket threads operate independently from the server:worker_threads entry.</p>
+<span class="description"><p>The maximum number of threads which will be used used to proxy WebSocket connections through the gateway. A value of zero will cause WebSockets to be blocked. Each WebSocket connection will require two worker threads. If more than the max value are in use, the daemon will immediately close the WebSocket even if the WebSocket upgrade request to the application succeeded. The WebSocket threads operate independently from the <code>server/worker_threads</code> entry.</p>
 </span>
         
 
@@ -4991,59 +5155,59 @@ When a language other than English or French is requested, the page will fall ba
 </thead>
 <tbody>
 <tr>
-  <td>pt</td>
+  <td><code>pt</code></td>
   <td>Brazilian Portuguese</td>
 </tr>
 <tr>
-  <td>cs</td>
+  <td><code>cs</code></td>
   <td>Czech</td>
 </tr>
 <tr>
-  <td>zh_CN</td>
+  <td><code>zh_CN</code></td>
   <td>Chinese (Simplified)</td>
 </tr>
 <tr>
-  <td>zh_TW</td>
+  <td><code>zh_TW</code></td>
   <td>Chinese (Traditional)</td>
 </tr>
 <tr>
-  <td>C</td>
+  <td><code>C</code></td>
   <td>English</td>
 </tr>
 <tr>
-  <td>fr</td>
+  <td><code>fr</code></td>
   <td>French</td>
 </tr>
 <tr>
-  <td>de</td>
+  <td><code>de</code></td>
   <td>German</td>
 </tr>
 <tr>
-  <td>hu</td>
+  <td><code>hu</code></td>
   <td>Hungarian</td>
 </tr>
 <tr>
-  <td>it</td>
+  <td><code>it</code></td>
   <td>Italian</td>
 </tr>
 <tr>
-  <td>ja</td>
+  <td><code>ja</code></td>
   <td>Japanese</td>
 </tr>
 <tr>
-  <td>ko</td>
+  <td><code>ko</code></td>
   <td>Korean</td>
 </tr>
 <tr>
-  <td>pl</td>
+  <td><code>pl</code></td>
   <td>Polish</td>
 </tr>
 <tr>
-  <td>es</td>
+  <td><code>es</code></td>
   <td>Spanish</td>
 </tr>
 <tr>
-  <td>ru</td>
+  <td><code>ru</code></td>
   <td>Russian</td>
 </tr>
 </tbody>
@@ -5062,25 +5226,25 @@ The list of valid page_names are:</p>
 </thead>
 <tbody>
 <tr>
-  <td>help</td>
+  <td><code>help</code></td>
 </tr>
 <tr>
-  <td>login_success</td>
+  <td><code>login_success</code></td>
 </tr>
 <tr>
-  <td>logout</td>
+  <td><code>logout</code></td>
 </tr>
 <tr>
-  <td>oidc_fragment</td>
+  <td><code>oidc_fragment</code></td>
 </tr>
 <tr>
-  <td>ratelimit</td>
+  <td><code>ratelimit</code></td>
 </tr>
 <tr>
-  <td>redirect</td>
+  <td><code>redirect</code></td>
 </tr>
 <tr>
-  <td>temp<em>cache</em>response</td>
+  <td><code>temp_cache_response</code></td>
 </tr>
 </tbody>
 </table>
@@ -5295,59 +5459,59 @@ When a language other than English or French is requested, the page will fall ba
 </thead>
 <tbody>
 <tr>
-  <td>pt</td>
+  <td><code>pt</code></td>
   <td>Brazilian Portuguese</td>
 </tr>
 <tr>
-  <td>cs</td>
+  <td><code>cs</code></td>
   <td>Czech</td>
 </tr>
 <tr>
-  <td>zh_CN</td>
+  <td><code>zh_CN</code></td>
   <td>Chinese (Simplified)</td>
 </tr>
 <tr>
-  <td>zh_TW</td>
+  <td><code>zh_TW</code></td>
   <td>Chinese (Traditional)</td>
 </tr>
 <tr>
-  <td>C</td>
+  <td><code>C</code></td>
   <td>English</td>
 </tr>
 <tr>
-  <td>fr</td>
+  <td><code>fr</code></td>
   <td>French</td>
 </tr>
 <tr>
-  <td>de</td>
+  <td><code>de</code></td>
   <td>German</td>
 </tr>
 <tr>
-  <td>hu</td>
+  <td><code>hu</code></td>
   <td>Hungarian</td>
 </tr>
 <tr>
-  <td>it</td>
+  <td><code>it</code></td>
   <td>Italian</td>
 </tr>
 <tr>
-  <td>ja</td>
+  <td><code>ja</code></td>
   <td>Japanese</td>
 </tr>
 <tr>
-  <td>ko</td>
+  <td><code>ko</code></td>
   <td>Korean</td>
 </tr>
 <tr>
-  <td>pl</td>
+  <td><code>pl</code></td>
   <td>Polish</td>
 </tr>
 <tr>
-  <td>es</td>
+  <td><code>es</code></td>
   <td>Spanish</td>
 </tr>
 <tr>
-  <td>ru</td>
+  <td><code>ru</code></td>
   <td>Russian</td>
 </tr>
 </tbody>
@@ -5373,42 +5537,42 @@ This part of filename is optional and the default value will be used if no respo
 </thead>
 <tbody>
 <tr>
-  <td>38cf0420</td>
+  <td><code>38cf0420</code></td>
   <td>301</td>
   <td>Moved Permanently</td>
 </tr>
 <tr>
-  <td>38cf0421</td>
+  <td><code>38cf0421</code></td>
   <td>302</td>
   <td>Moved Temporarily</td>
 </tr>
 <tr>
-  <td>38cf0427</td>
+  <td><code>38cf0427</code></td>
   <td>403</td>
   <td>Forbidden</td>
 </tr>
 <tr>
-  <td>38cf0428</td>
+  <td><code>38cf0428</code></td>
   <td>404</td>
   <td>Not Found</td>
 </tr>
 <tr>
-  <td>38cf04c6</td>
+  <td><code>38cf04c6</code></td>
   <td>500</td>
   <td>Server Not Responding</td>
 </tr>
 <tr>
-  <td>38cf04d7</td>
+  <td><code>38cf04d7</code></td>
   <td>500</td>
   <td>Server Not Responding</td>
 </tr>
 <tr>
-  <td>38cf08cc</td>
+  <td><code>38cf08cc</code></td>
   <td>403</td>
   <td>Forbidden (Time based)</td>
 </tr>
 <tr>
-  <td>default</td>
+  <td><code>default</code></td>
   <td>400</td>
   <td>Any other error code</td>
 </tr>
@@ -5806,7 +5970,7 @@ The default set of assets, used by the default error and management pages, <code
 
 <p>The first language in the list will be treated as the default language. The default language will be used if none of the languages contained in the accept-language HTTP header have been enabled.</p>
 
-<p>If this entry is not defined, all languages will be enabled with English (C) set as the default.</p>
+<p>If this entry is not defined, all languages will be enabled with English (<code>C</code>) set as the default.</p>
 
 <h4>language codes</h4>
 
@@ -5819,59 +5983,59 @@ The default set of assets, used by the default error and management pages, <code
 </thead>
 <tbody>
 <tr>
-  <td>pt</td>
+  <td><code>pt</code></td>
   <td>Brazilian Portuguese</td>
 </tr>
 <tr>
-  <td>cs</td>
+  <td><code>cs</code></td>
   <td>Czech</td>
 </tr>
 <tr>
-  <td>zh_CN</td>
+  <td><code>zh_CN</code></td>
   <td>Chinese (Simplified)</td>
 </tr>
 <tr>
-  <td>zh_TW</td>
+  <td><code>zh_TW</code></td>
   <td>Chinese (Traditional)</td>
 </tr>
 <tr>
-  <td>C</td>
+  <td><code>C</code></td>
   <td>English</td>
 </tr>
 <tr>
-  <td>fr</td>
+  <td><code>fr</code></td>
   <td>French</td>
 </tr>
 <tr>
-  <td>de</td>
+  <td><code>de</code></td>
   <td>German</td>
 </tr>
 <tr>
-  <td>hu</td>
+  <td><code>hu</code></td>
   <td>Hungarian</td>
 </tr>
 <tr>
-  <td>it</td>
+  <td><code>it</code></td>
   <td>Italian</td>
 </tr>
 <tr>
-  <td>ja</td>
+  <td><code>ja</code></td>
   <td>Japanese</td>
 </tr>
 <tr>
-  <td>ko</td>
+  <td><code>ko</code></td>
   <td>Korean</td>
 </tr>
 <tr>
-  <td>pl</td>
+  <td><code>pl</code></td>
   <td>Polish</td>
 </tr>
 <tr>
-  <td>es</td>
+  <td><code>es</code></td>
   <td>Spanish</td>
 </tr>
 <tr>
-  <td>ru</td>
+  <td><code>ru</code></td>
   <td>Russian</td>
 </tr>
 </tbody>
@@ -6327,23 +6491,23 @@ The format of the configuration entry is:</p>
 </thead>
 <tbody>
 <tr>
-  <td>+</td>
+  <td><code>+</code></td>
   <td>Indicates that this attribute should be added to the response.</td>
 </tr>
 <tr>
-  <td>-</td>
+  <td><code>-</code></td>
   <td>Indicates that this attribute should not be added to the response.</td>
 </tr>
 <tr>
-  <td>&lt;attribute-name&gt;</td>
-  <td>The name of the credential attribute, which can also contain pattern matching characters (i.e. * ?).</td>
+  <td><code>&lt;attribute-name&gt;</code></td>
+  <td>The name of the credential attribute, which can also contain pattern matching characters (i.e. <code>*</code>, <code>?</code>).</td>
 </tr>
 </tbody>
 </table>
 
 <p>For example the value <code>-AUTHENTICATION_LEVEL</code> indicates that the authentication level attribute should not be added to the response.<br />
 When constructing a response each credential attribute will be evaluated against each rule in sequence until a match is found.<br />
-The corresponding code (+|-) will then be used to determine whether the credential attribute will be added to the response or not.<br />
+The corresponding code (<code>+</code>|<code>-</code>) will then be used to determine whether the credential attribute will be added to the response or not.<br />
 If the attribute name does not match a configured rule it will, by default, be added to the response.<br />
 The rule could alternatively contain the name of a single credential attribute whose value is used to define the attribute rules.<br />
 In this scenario each individual rule in the attribute should be separated by a space character.<br />
@@ -6524,7 +6688,7 @@ If only a single attribute-rule configuration entry is defined, and the entry do
             />
         </svg>
     <a href="#server_local_applications_cred_viewer_attributes" onclick="anchorLink('server_local_applications_cred_viewer_attributes')">attributes</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
-<span class="description"><p>The rules which define the credential attributes which will be included in the response data.  See the  <a href="#attributes-format">Attributes Format</a> table for a description of the expected format.</p>
+<span class="description"><p>The rules which define the credential attributes which will be included in the response data.  See the  <a href="#server_local_applications_cred_viewer-attributes-format">Attributes Format</a> table for a description of the expected format.</p>
 </span>
         
 
@@ -6955,7 +7119,7 @@ If only a single attribute-rule configuration entry is defined, and the entry do
         </svg>
     <a href="#server_rate_limiting" onclick="anchorLink('server_rate_limiting')">rate_limiting</a></div><span class="badge badge-dark value-type">Type: object</span><br/>
 <div class="description collapse" id="collapseDescription_server_rate_limiting">
-            <p>Specifies the global configuration related to rate limiting. Rate limiting policies are defined using the policies/rate_limiting[] entry.</p>
+            <p>Specifies the global configuration related to rate limiting. Rate limiting policies are defined using the <code>policies/rate_limiting[]</code> entry.</p>
 
 <p>Additional rate limiting headers can also be enabled. The rate limiting response headers include:</p>
 
@@ -6968,15 +7132,15 @@ If only a single attribute-rule configuration entry is defined, and the entry do
 </thead>
 <tbody>
 <tr>
-  <td>X-Rate-Limit-Policy</td>
+  <td><code>X-Rate-Limit-Policy</code></td>
   <td>The name of the rate limiting policy which is closest to being hit.</td>
 </tr>
 <tr>
-  <td>X-Rate-Limit-Remaining</td>
+  <td><code>X-Rate-Limit-Remaining</code></td>
   <td>The number of requests left for the rate limiting policy in the current rate limit window.</td>
 </tr>
 <tr>
-  <td>X-Rate-Limit-Reset</td>
+  <td><code>X-Rate-Limit-Reset</code></td>
   <td>The time (UTC Epoch time) at which the rate limiting policy resets.</td>
 </tr>
 </tbody>
@@ -7139,7 +7303,7 @@ If only a single attribute-rule configuration entry is defined, and the entry do
             />
         </svg>
     <a href="#server_rate_limiting_redis_collection_name" onclick="anchorLink('server_rate_limiting_redis_collection_name')">collection_name</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>Specify the name of a Redis collection which will be used for  maintaining rate limiting data. Redis collections are defined using the services/redis[] entry.</p>
+<span class="description"><p>Specify the name of a Redis collection which will be used for  maintaining rate limiting data. Redis collections are defined using the <code>services/redis[]</code> entry.</p>
 </span>
         
 
@@ -7306,20 +7470,20 @@ By default, the rate limiting response headers are disabled.</p>
 </thead>
 <tbody>
 <tr>
-  <td>x-frame-options</td>
-  <td>DENY</td>
+  <td><code>x-frame-options</code></td>
+  <td><code>DENY</code></td>
 </tr>
 <tr>
-  <td>x-xss-protection</td>
-  <td>1</td>
+  <td><code>x-xss-protection</code></td>
+  <td><code>1</code></td>
 </tr>
 <tr>
-  <td>content-security-policy</td>
-  <td>default-src 'self'; frame-ancestors 'self'; form-action 'self';</td>
+  <td><code>content-security-policy</code></td>
+  <td><code>default-src 'self'; frame-ancestors 'self'; form-action 'self';</code></td>
 </tr>
 <tr>
-  <td>x-content-type-options</td>
-  <td>nosniff</td>
+  <td><code>x-content-type-options</code></td>
+  <td><code>nosniff</code></td>
 </tr>
 </tbody>
 </table>
@@ -7739,7 +7903,7 @@ Valid macro values are:</p>
         </svg>
     <a href="#identity_auth_challenge_redirect" onclick="anchorLink('identity_auth_challenge_redirect')">auth_challenge_redirect</a></div><span class="badge badge-dark value-type">Type: object</span><br/>
 <span class="description"><p>These entries can be used to override the default authentication challenge which unauthenticated clients will be redirected to when first accessing the reverse proxy.<br />
-If an OIDC identity source is configured, this entry will default to the OIDC authentication URI "/pkmsoidc?iss=default".</p>
+If an OIDC identity source is configured, this entry will default to the OIDC authentication URI <code>/pkmsoidc?iss=default</code>.</p>
 </span>
         
 
@@ -8646,16 +8810,16 @@ The format of the configuration entry is:</p>
 </thead>
 <tbody>
 <tr>
-  <td>+</td>
+  <td><code>+</code></td>
   <td>Indicates that this JSON data should be added to the credential.</td>
 </tr>
 <tr>
-  <td>-</td>
+  <td><code>-</code></td>
   <td>Indicates that this JSON data should not be added to the credential.</td>
 </tr>
 <tr>
-  <td>&lt;json-data&gt;</td>
-  <td>The corresponding JSON data name, which can also contain pattern matching characters (i.e. * ?).</td>
+  <td><code>&lt;json-data&gt;</code></td>
+  <td>The corresponding JSON data name, which can also contain pattern matching characters (i.e. <code>*</code>, <code>?</code>).</td>
 </tr>
 </tbody>
 </table>
@@ -8663,7 +8827,7 @@ The format of the configuration entry is:</p>
 <p>For example the value "-access<em>token" indicates that the access</em>token should not be added to the credential.</p>
 
 <p>When a bearer token is received each JSON data element will be evaluated against each rule in sequence until a match is found.<br />
-The corresponding code (+|-) will then be used to determine whether the JSON data will be added to the credential or not.<br />
+The corresponding code (<code>+</code>|<code>-</code>) will then be used to determine whether the JSON data will be added to the credential or not.<br />
 If the JSON data name does not match a configured rule it will by default be added to the credential.</p>
 
 <h3>ID Token Attrs Format</h3>
@@ -8684,24 +8848,24 @@ The format of the configuration entry is:</p>
 </thead>
 <tbody>
 <tr>
-  <td>+</td>
+  <td><code>+</code></td>
   <td>Indicates that this claim should be added to the credential.</td>
 </tr>
 <tr>
-  <td>-</td>
+  <td><code>-</code></td>
   <td>Indicates that this claim should not be added to the credential.</td>
 </tr>
 <tr>
-  <td>&lt;claim&gt;</td>
-  <td>The corresponding claim name, which can also contain pattern matching characters (i.e. * ?).</td>
+  <td><code>&lt;claim&gt;</code></td>
+  <td>The corresponding claim name, which can also contain pattern matching characters (i.e. <code>*</code>, <code>?</code>).</td>
 </tr>
 </tbody>
 </table>
 
-<p>For example the value "-email" indicates that the email claim should not be added to the credential.</p>
+<p>For example the value <code>-email</code> indicates that the <code>email</code> claim should not be added to the credential.</p>
 
 <p>When an ID token is received each claim will be evaluated against each rule in sequence until a match is found.<br />
-The corresponding code (+|-) will then be used to determine whether the claim will be added to the credential or not.<br />
+The corresponding code (<code>+</code>|<code>-</code>) will then be used to determine whether the claim will be added to the credential or not.<br />
 If the claim name does not match a configured rule it will by default be added to the credential.</p>
 
         </div>
@@ -9251,8 +9415,8 @@ For IBM Security Verify Access, this URL is usually in the format: <code>https:/
         </svg>
     <a href="#identity_oidc_items_mapped_identity" onclick="anchorLink('identity_oidc_items_mapped_identity')">mapped_identity</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "{sub}"</span><br/>
 <span class="description"><p>A formatted string which is used to construct the credential principal name from elements of the ID token. Claims can be added to the identity string, surrounded by <code>{}</code>, for example:<br />
-  {iss}/{sub} - would construct a principal name like the following:<br />
-  https://server.example.com/248289761001</p>
+  <code>{iss}/{sub}</code> - would construct a principal name like the following:<br />
+  <code>https://server.example.com/248289761001</code></p>
 </span>
         
 
@@ -9362,7 +9526,7 @@ For IBM Security Verify Access, this URL is usually in the format: <code>https:/
             />
         </svg>
     <a href="#identity_oidc_items_response_type" onclick="anchorLink('identity_oidc_items_response_type')">response_type</a></div><span class="badge badge-dark value-type">Type: enum (of string)</span> <span class="badge badge-success default-value">Default: "code"</span><br/>
-<span class="description"><p>The required response type for authentication responses. See the <a href="#response-type-values">Response Type Values</a> table for a description  of the available values.</p>
+<span class="description"><p>The required response type for authentication responses. See the <a href="#identity_oidc-response-type-values">Response Type Values</a> table for a description of the available values.</p>
 </span><div class="enum-value" id="identity_oidc_items_response_type_enum">
             <h4>Must be one of:</h4>
             <ul class="list-group"><li class="list-group-item enum-item">"code"</li><li class="list-group-item enum-item">"id_token"</li><li class="list-group-item enum-item">"id_token token"</li></ul>
@@ -9744,7 +9908,7 @@ For IBM Security Verify Access, this URL is usually in the format: <code>https:/
             />
         </svg>
     <a href="#identity_oidc_items_bearer_token_attrs" onclick="anchorLink('identity_oidc_items_bearer_token_attrs')">bearer_token_attrs</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
-<span class="description"><p>A list of JSON data elements from the bearer token response which should be included or excluded in the credential as an extended attribute. See the  <a href="#bearer-token-attrs-format">Bearer Token Attrs Format</a> table for a  description of the expected format.</p>
+<span class="description"><p>A list of JSON data elements from the bearer token response which should be included or excluded in the credential as an extended attribute. See the  <a href="#identity_oidc-bearer-token-attrs-format">Bearer Token Attrs Format</a> table for a description of the expected format.</p>
 </span>
         
 
@@ -9848,7 +10012,7 @@ For IBM Security Verify Access, this URL is usually in the format: <code>https:/
             />
         </svg>
     <a href="#identity_oidc_items_id_token_attrs" onclick="anchorLink('identity_oidc_items_id_token_attrs')">id_token_attrs</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
-<span class="description"><p>A list of claims from the ID token response which should be included or excluded in the credential as an extended attribute. See the  <a href="#id-token-attrs-format">ID Token Attrs Format</a> table for a description  of the expected format.</p>
+<span class="description"><p>A list of claims from the ID token response which should be included or excluded in the credential as an extended attribute. See the  <a href="#identity_oidc-id-token-attrs-format">ID Token Attrs Format</a> table for a description of the expected format.</p>
 </span>
         
 
@@ -9967,16 +10131,16 @@ The format of the configuration entry is:</p>
 </thead>
 <tbody>
 <tr>
-  <td>+</td>
+  <td><code>+</code></td>
   <td>Indicates that this JSON data should be added to the credential.</td>
 </tr>
 <tr>
-  <td>-</td>
+  <td><code>-</code></td>
   <td>Indicates that this JSON data should not be added to the credential.</td>
 </tr>
 <tr>
-  <td>&lt;json-data&gt;</td>
-  <td>The corresponding JSON data name, which can also contain pattern matching characters (i.e. * ?).</td>
+  <td><code>&lt;json-data&gt;</code></td>
+  <td>The corresponding JSON data name, which can also contain pattern matching characters (i.e. <code>*</code>, <code>?</code>).</td>
 </tr>
 </tbody>
 </table>
@@ -9984,7 +10148,7 @@ The format of the configuration entry is:</p>
 <p>For example the value "-exp" indicates that the expiry time of the token should not be added to the credential.</p>
 
 <p>When an introspection response token is received each JSON data element will be evaluated against each rule in sequence until a match is found.<br />
-The corresponding code (+|-) will then be used to determine whether the JSON data will be added to the credential or not.<br />
+The corresponding code (<code>+</code>|<code>-</code>) will then be used to determine whether the JSON data will be added to the credential or not.<br />
 If the JSON data name does not match a configured rule it will by default be added to the credential.</p>
 
         </div>
@@ -10420,7 +10584,7 @@ If the JSON data name does not match a configured rule it will by default be add
             />
         </svg>
     <a href="#identity_oauth_items_auth_method" onclick="anchorLink('identity_oauth_items_auth_method')">auth_method</a></div><span class="badge badge-dark value-type">Type: enum (of string)</span> <span class="badge badge-success default-value">Default: "client_secret_post"</span><br/>
-<span class="description"><p>Introspection can be authenticated with BA or Forms. Specify the value <code>client_secret_post</code> to post the client credentials or <code>client_secret_basic</code> to provide the credentials via the Authorization header. If not provided will default to <code>client_secret_post</code></p>
+<span class="description"><p>Introspection can be authenticated with BA or Forms. Specify the value <code>client_secret_post</code> to post the client credentials or <code>client_secret_basic</code> to provide the credentials via the <code>Authorization</code> header. If not provided will default to <code>client_secret_post</code></p>
 </span><div class="enum-value" id="identity_oauth_items_auth_method_enum">
             <h4>Must be one of:</h4>
             <ul class="list-group"><li class="list-group-item enum-item">"client_secret_post"</li><li class="list-group-item enum-item">"client_secret_basic"</li></ul>
@@ -10707,8 +10871,8 @@ If the JSON data name does not match a configured rule it will by default be add
         </svg>
     <a href="#identity_oauth_items_mapped_identity" onclick="anchorLink('identity_oauth_items_mapped_identity')">mapped_identity</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "{sub}"</span><br/>
 <span class="description"><p>A formatted string which is used to construct the credential principal name from elements of the introspection response token. Claims can be added to the identity string, surrounded by <code>{}</code>, for example:<br />
-  {iss}/{sub} - would construct a principal name like the following:<br />
-  https://server.example.com/248289761001</p>
+  <code>{iss}/{sub}</code> - would construct a principal name like the following:<br />
+  <code>https://server.example.com/248289761001</code></p>
 </span>
         
 
@@ -10818,7 +10982,7 @@ If the JSON data name does not match a configured rule it will by default be add
             />
         </svg>
     <a href="#identity_oauth_items_attributes" onclick="anchorLink('identity_oauth_items_attributes')">attributes</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
-<span class="description"><p>A list of JSON data elements from the introspection response token which should be included in or excluded from the credential as an extended attribute. See the <a href="#attributes-format">Attributes Format</a> table for a description of the expected format.</p>
+<span class="description"><p>A list of JSON data elements from the introspection response token which should be included in or excluded from the credential as an extended attribute. See the <a href="#identity_oauth-attributes-format">Attributes Format</a> table for a description of the expected format.</p>
 </span>
         
 
@@ -11477,7 +11641,7 @@ For Virtual Host applications to match a trigger they must also have the same pr
 
 <h3>Notice of Deprecation</h3>
 
-<p>This identity module is no longer preferred and will be removed in a future version. Use the <a href="../../yaml-identity/oidc">OIDC</a> identity module.</p>
+<p>This identity module is no longer preferred and will be removed in a future version. Use the <a href="#identity_oidc">OIDC</a> identity module.</p>
 
 <p>When using the OIDC identity module, <code>discovery_endpoint</code> is given rather than <code>hostname</code>.</p>
 
@@ -11550,24 +11714,24 @@ The format of the configuration entry is:</p>
 </thead>
 <tbody>
 <tr>
-  <td>+</td>
+  <td><code>+</code></td>
   <td>Indicates that this JSON data should be added to the credential.</td>
 </tr>
 <tr>
-  <td>-</td>
+  <td><code>-</code></td>
   <td>Indicates that this JSON data should not be added to the credential.</td>
 </tr>
 <tr>
-  <td>&lt;json-data&gt;</td>
-  <td>The corresponding JSON data name, which can also contain pattern matching characters (i.e. * ?).</td>
+  <td><code>&lt;json-data&gt;</code></td>
+  <td>The corresponding JSON data name, which can also contain pattern matching characters (i.e. <code>*</code>, <code>?</code>).</td>
 </tr>
 </tbody>
 </table>
 
-<p>For example the value "-access<em>token" indicates that the access</em>token should not be added to the credential.</p>
+<p>For example the value <code>-access_token</code> indicates that the access_token should not be added to the credential.</p>
 
 <p>When a bearer token is received each JSON data element will be evaluated against each rule in sequence until a match is found.<br />
-The corresponding code (+|-) will then be used to determine whether the JSON data will be added to the credential or not.<br />
+The corresponding code (<code>+</code>|<code>-</code>) will then be used to determine whether the JSON data will be added to the credential or not.<br />
 If the JSON data name does not match a configured rule it will by default be added to the credential.</p>
 
 <h3>ID Token Attrs Format</h3>
@@ -11588,24 +11752,24 @@ The format of the configuration entry is:</p>
 </thead>
 <tbody>
 <tr>
-  <td>+</td>
+  <td><code>+</code></td>
   <td>Indicates that this claim should be added to the credential.</td>
 </tr>
 <tr>
-  <td>-</td>
+  <td><code>-</code></td>
   <td>Indicates that this claim should not be added to the credential.</td>
 </tr>
 <tr>
-  <td>&lt;claim&gt;</td>
-  <td>The corresponding claim name, which can also contain pattern matching characters (i.e. * ?).</td>
+  <td><code>&lt;claim&gt;</code></td>
+  <td>The corresponding claim name, which can also contain pattern matching characters (i.e. <code>*</code>, <code>?</code>).</td>
 </tr>
 </tbody>
 </table>
 
-<p>For example the value "-email" indicates that the email claim should not be added to the credential.</p>
+<p>For example the value <code>-email</code> indicates that the <code>email</code> claim should not be added to the credential.</p>
 
 <p>When an ID token is received each claim will be evaluated against each rule in sequence until a match is found.<br />
-The corresponding code (+|-) will then be used to determine whether the claim will be added to the credential or not.<br />
+The corresponding code (<code>+</code>|<code>-</code>) will then be used to determine whether the claim will be added to the credential or not.<br />
 If the claim name does not match a configured rule it will by default be added to the credential.</p>
 
         </div>
@@ -11825,8 +11989,8 @@ If the claim name does not match a configured rule it will by default be added t
         </svg>
     <a href="#identity_ci_oidc_mapped_identity" onclick="anchorLink('identity_ci_oidc_mapped_identity')">mapped_identity</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "{sub}"</span><br/>
 <span class="description"><p>A formatted string which is used to construct the credential principal name from elements of the ID token. Claims can be added to the identity string, surrounded by <code>{}</code>, for example:<br />
-  {iss}/{sub} - would construct a principal name like the following:<br />
-  https://server.example.com/248289761001</p>
+  <code>{iss}/{sub}</code> - would construct a principal name like the following:<br />
+  <code>https://server.example.com/248289761001</code></p>
 </span>
         
 
@@ -11922,7 +12086,7 @@ If the claim name does not match a configured rule it will by default be added t
             />
         </svg>
     <a href="#identity_ci_oidc_response_type" onclick="anchorLink('identity_ci_oidc_response_type')">response_type</a></div><span class="badge badge-dark value-type">Type: enum (of string)</span> <span class="badge badge-success default-value">Default: "code"</span><br/>
-<span class="description"><p>The required response type for authentication responses. See the <a href="#response-type-values">Response Type Values</a> table for a description  of the available values.</p>
+<span class="description"><p>The required response type for authentication responses. See the <a href="#identity_ci_oidc-response-type-values">Response Type Values</a> table for a description of the available values.</p>
 </span><div class="enum-value" id="identity_ci_oidc_response_type_enum">
             <h4>Must be one of:</h4>
             <ul class="list-group"><li class="list-group-item enum-item">"code"</li><li class="list-group-item enum-item">"id_token"</li><li class="list-group-item enum-item">"id_token token"</li></ul>
@@ -12255,7 +12419,7 @@ If the claim name does not match a configured rule it will by default be added t
             />
         </svg>
     <a href="#identity_ci_oidc_bearer_token_attrs" onclick="anchorLink('identity_ci_oidc_bearer_token_attrs')">bearer_token_attrs</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
-<span class="description"><p>A list of JSON data elements from the bearer token response which should be included or excluded in the credential as an extended attribute. See the <a href="#bearer-token-attrs-format">Bearer Token Attrs Format</a> table for a  description of the expected format.</p>
+<span class="description"><p>A list of JSON data elements from the bearer token response which should be included or excluded in the credential as an extended attribute. See the <a href="#identity_ci_oidc-bearer-token-attrs-format">Bearer Token Attrs Format</a> table for a description of the expected format.</p>
 </span>
         
 
@@ -12345,7 +12509,7 @@ If the claim name does not match a configured rule it will by default be added t
             />
         </svg>
     <a href="#identity_ci_oidc_id_token_attrs" onclick="anchorLink('identity_ci_oidc_id_token_attrs')">id_token_attrs</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
-<span class="description"><p>A list of claims from the ID token response which should be included or excluded in the credential as an extended attribute. See the  <a href="#id-token-attrs-format">ID Token Attrs Format</a> table for a description  of the expected format.</p>
+<span class="description"><p>A list of claims from the ID token response which should be included or excluded in the credential as an extended attribute. See the  <a href="#identity_ci_oidc-id-token-attrs-format">ID Token Attrs Format</a> table for a description of the expected format.</p>
 </span>
         
 
@@ -12961,20 +13125,20 @@ It is not valid to have both <code>path</code> and <code>virtual_host</code> ent
 </thead>
 <tbody>
 <tr>
-  <td>utf8_bin</td>
+  <td><code>utf8_bin</code></td>
   <td>Unencoded UTF-8 data. This setting allows data to be transmitted without data loss, and the user does not need to URI-decode the data.</td>
 </tr>
 <tr>
-  <td>utf8_uri</td>
+  <td><code>utf8_uri</code></td>
   <td>URI encoded UTF-8 data. All white space and non-ASCII bytes are encoded %XY, where X and Y are hex values (0-F).</td>
 </tr>
 <tr>
-  <td>lcp_bin</td>
+  <td><code>lcp_bin</code></td>
   <td>Unencoded local code page data. Data loss can potentially occur with this mode. Use with caution.</td>
 </tr>
 <tr>
-  <td>lcp_uri</td>
-  <td>URI encoded local code page data. Any UTF-8 characters that cannot be converted to a local code page are converted to question marks (?).</td>
+  <td><code>lcp_uri</code></td>
+  <td>URI encoded local code page data. Any UTF-8 characters that cannot be converted to a local code page are converted to question marks (<code>?</code>).</td>
 </tr>
 </tbody>
 </table>
@@ -12990,20 +13154,20 @@ It is not valid to have both <code>path</code> and <code>virtual_host</code> ent
 </thead>
 <tbody>
 <tr>
-  <td>filter</td>
-  <td>The Authorization header, if provided by the client, will be removed before the resource request is forwarded to the resource server.  This is the default option if no option is specified.</td>
+  <td><code>filter</code></td>
+  <td>The <code>Authorization</code> header, if provided by the client, will be removed before the resource request is forwarded to the resource server.  This is the default option if no option is specified.</td>
 </tr>
 <tr>
-  <td>supply</td>
-  <td>A new Authorization header will be created by the gateway and forwarded to the resource server.  The Basic Authentication information contained in the header will consist of the name of the authenticated user, along with a static password.  Use the <code>password</code> YAML configuration entry to set the static password.</td>
+  <td><code>supply</code></td>
+  <td>A new <code>Authorization</code> header will be created by the gateway and forwarded to the resource server.  The Basic Authentication information contained in the header will consist of the name of the authenticated user, along with a static password.  Use the <code>password</code> YAML configuration entry to set the static password.</td>
 </tr>
 <tr>
-  <td>ignore</td>
-  <td>The Authorization header, if provided by the client, will be forwarded to the resource server unchanged.</td>
+  <td><code>ignore</code></td>
+  <td>The <code>Authorization</code> header, if provided by the client, will be forwarded to the resource server unchanged.</td>
 </tr>
 <tr>
-  <td>service</td>
-  <td>A new Authorization header will be constructed using a username and password retrieved from a configured credential service. See "services/credential" for more information about configuring a credential service. The YAML entries "service" and "resource_name" must be specified when using this mode.</td>
+  <td><code>service</code></td>
+  <td>A new <code>Authorization</code> header will be constructed using a username and password retrieved from a configured credential service. See <code>services/credential</code> for more information about configuring a credential service. The YAML entries <code>service</code> and <code>resource_name</code> must be specified when using this mode.</td>
 </tr>
 </tbody>
 </table>
@@ -13484,7 +13648,7 @@ It is not valid to have both <code>path</code> and <code>virtual_host</code> ent
             />
         </svg>
     <a href="#resource_servers_items_identity_headers_encoding" onclick="anchorLink('resource_servers_items_identity_headers_encoding')">encoding</a></div><span class="badge badge-dark value-type">Type: enum (of string)</span> <span class="badge badge-success default-value">Default: "utf8_uri"</span><br/>
-<span class="description"><p>The encoding type to use for any identity headers passed to the resource server. See the <a href="#encoding">Encoding</a> table for a  description of the available options.</p>
+<span class="description"><p>The encoding type to use for any identity headers passed to the resource server. See the <a href="#resource_servers_identity_headers-encoding">Encoding</a> table for a description of the available options.</p>
 </span><div class="enum-value" id="resource_servers_items_identity_headers_encoding_enum">
             <h4>Must be one of:</h4>
             <ul class="list-group"><li class="list-group-item enum-item">"utf8_bin"</li><li class="list-group-item enum-item">"utf8_uri"</li><li class="list-group-item enum-item">"lcp_bin"</li><li class="list-group-item enum-item">"lcp_uri"</li></ul>
@@ -13543,17 +13707,21 @@ It is not valid to have both <code>path</code> and <code>virtual_host</code> ent
         </svg>
     <a href="#resource_servers_items_identity_headers_basic_auth" onclick="anchorLink('resource_servers_items_identity_headers_basic_auth')">basic_auth</a></div><span class="badge badge-dark value-type">Type: object</span><br/>
 <div class="description collapse" id="collapseDescription_resource_servers_items_identity_headers_basic_auth">
-            <p>Controls the basic authentication information, contained within the Authorization header, that is passed to the resource server.<br />
-See the <a href="#basic-authentication-modes">Basic Authentication Modes</a>  table for a description of the available modes.<br />
-Note that some modes require additional parameters:<br />
-- If the <code>mode</code> is <code>service</code>, the following entries must also be<br />
-  provided:<br />
-  - <code>service</code><br />
-  - <code>resource_name</code></p>
+            <p>Controls the basic authentication information, contained within the <code>Authorization</code> header, that is passed to the resource server.</p>
+
+<p>See the <a href="#resource_servers_identity_headers-basic-authentication-modes">Basic Authentication Modes</a> table for a description of the available modes.</p>
+
+<p>Note that some modes require additional parameters:</p>
 
 <ul>
-<li>If the mode is <code>supply</code>, the following entry must also be<br />
-provided:
+<li><p>If the <code>mode</code> is <code>service</code>, the following entries must also be provided:</p>
+
+<ul>
+<li><code>service</code></li>
+<li><code>resource_name</code></li>
+</ul></li>
+<li><p>If the mode is <code>supply</code>, the following entry must also be provided:</p>
+
 <ul>
 <li><code>password</code></li>
 </ul></li>
@@ -15723,21 +15891,21 @@ This is useful for resource servers which dynamically generate URLs that may not
 <table>
 <thead>
 <tr>
-  <th><strong>position</strong></th>
+  <th><code>position</code></th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><strong>inhead</strong></td>
+  <td><code>inhead</code></td>
   <td>The junction cookie is set in a JavaScript block within the <code>&lt;head&gt;</code> <code>&lt;/head&gt;</code> tags of the page. This is required for HTML 4.01 compliance.</td>
 </tr>
 <tr>
-  <td><strong>trailer</strong></td>
+  <td><code>trailer</code></td>
   <td>The junction cookie is set in a JavaScript block that is appended to the end of the HTML page.</td>
 </tr>
 <tr>
-  <td><strong>httpheader</strong></td>
+  <td><code>httpheader</code></td>
   <td>The junction cookie is returned as a standard HTTP cookie in the HTTP response headers.</td>
 </tr>
 </tbody>
@@ -15748,17 +15916,17 @@ This is useful for resource servers which dynamically generate URLs that may not
 <table>
 <thead>
 <tr>
-  <th><strong>version</strong></th>
+  <th><code>version</code></th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><strong>onfocus</strong></td>
+  <td><code>onfocus</code></td>
   <td>The JavaScript block will contain an onfocus event handler to ensure the correct junction cookie is used in a multiple-junction/multiple-browser-window scenario.</td>
 </tr>
 <tr>
-  <td><strong>xhtml10</strong></td>
+  <td><code>xhtml10</code></td>
   <td>The inserted JavaScript block is HTML 4.01 and XHTML 1.0 compliant.</td>
 </tr>
 </tbody>
@@ -15826,7 +15994,7 @@ This is useful for resource servers which dynamically generate URLs that may not
             />
         </svg>
     <a href="#resource_servers_items_cookies_junction_cookie_position" onclick="anchorLink('resource_servers_items_cookies_junction_cookie_position')">position</a></div><span class="badge badge-dark value-type">Type: enum (of string)</span><br/>
-<span class="description"><p>Controls the position in which the <code>&lt;script&gt;</code> block will be inserted. Refer to the  <a href="#junction-cookie-positions">Junction Cookie Positions</a> table  above for an explanation of these values.</p>
+<span class="description"><p>Controls the position in which the <code>&lt;script&gt;</code> block will be inserted. Refer to the  <a href="#resource_servers_cookies_junction_cookie-junction-cookie-positions">Junction Cookie Positions</a> table above for an explanation of these values.</p>
 </span><div class="enum-value" id="resource_servers_items_cookies_junction_cookie_position_enum">
             <h4>Must be one of:</h4>
             <ul class="list-group"><li class="list-group-item enum-item">"inhead"</li><li class="list-group-item enum-item">"trailer"</li><li class="list-group-item enum-item">"httpheader"</li></ul>
@@ -15891,7 +16059,7 @@ This is useful for resource servers which dynamically generate URLs that may not
             />
         </svg>
     <a href="#resource_servers_items_cookies_junction_cookie_version" onclick="anchorLink('resource_servers_items_cookies_junction_cookie_version')">version</a></div><span class="badge badge-dark value-type">Type: enum (of string)</span><br/>
-<span class="description"><p>Controls how the cookie is set. This option is only valid for the <code>inhead</code> and <code>trailer</code> positions. Refer to the  <a href="#junction-cookie-versions">Junction Cookie Versions</a> table  above for an explanation of these values.</p>
+<span class="description"><p>Controls how the cookie is set. This option is only valid for the <code>inhead</code> and <code>trailer</code> positions. Refer to the  <a href="#resource_servers_cookies_junction_cookie-junction-cookie-versions">Junction Cookie Versions</a> table above for an explanation of these values.</p>
 </span><div class="enum-value" id="resource_servers_items_cookies_junction_cookie_version_enum">
             <h4>Must be one of:</h4>
             <ul class="list-group"><li class="list-group-item enum-item">"onfocus"</li><li class="list-group-item enum-item">"xhtml10"</li></ul>
@@ -17367,8 +17535,8 @@ The UUID only needs to be manually set when multiple instances  of IAG are handl
             />
         </svg>
     <a href="#resource_servers_items_aliases" onclick="anchorLink('resource_servers_items_aliases')">aliases</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
-<span class="description"><p>For virtual_host resource servers, the gateway selects the resource server for a request based on the HTTP host header contained within the request.<br />
-The 'aliases' option can be used to specify additional aliased host headers which will be matched to this virtual host resource server.<br />
+<span class="description"><p>For <code>virtual_host</code> resource servers, the gateway selects the resource server for a request based on the HTTP host header contained within the request.<br />
+The <code>aliases</code> option can be used to specify additional aliased host headers which will be matched to this virtual host resource server.<br />
 Multiple aliases can be specified for a resource server.</p>
 </span>
         
@@ -17478,21 +17646,21 @@ Multiple aliases can be specified for a resource server.</p>
 <table>
 <thead>
 <tr>
-  <th>Source</th>
+  <th><code>source</code></th>
   <th>Usage</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>service</td>
+  <td><code>service</code></td>
   <td>Data from the credential service will be used to populate this field.</td>
 </tr>
 <tr>
-  <td>attribute</td>
+  <td><code>attribute</code></td>
   <td>A credential attribute value will be used to populate the field.</td>
 </tr>
 <tr>
-  <td>static</td>
+  <td><code>static</code></td>
   <td>A static string will be used to populate this field.</td>
 </tr>
 </tbody>
@@ -17505,21 +17673,21 @@ Multiple aliases can be specified for a resource server.</p>
 <table>
 <thead>
 <tr>
-  <th>Source</th>
+  <th><code>value</code></th>
   <th>Usage</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>service</td>
+  <td><code>service</code></td>
   <td>The field from the credential service data to use. This can be either <code>username</code> or <code>password</code></td>
 </tr>
 <tr>
-  <td>attribute</td>
+  <td><code>attribute</code></td>
   <td>The name of a credential attribute for which the value of will be used to populate this field.</td>
 </tr>
 <tr>
-  <td>static</td>
+  <td><code>static</code></td>
   <td>A static string literal which will be used to populate this field.</td>
 </tr>
 </tbody>
@@ -18363,7 +18531,7 @@ The page will then be intercepted to begin the forms-login sign-on process. The 
         </svg>
     <a href="#resource_servers_items_forms_login_login_resources_items_fields_items_source" onclick="anchorLink('resource_servers_items_forms_login_login_resources_items_fields_items_source')">source</a></div><span class="badge badge-dark value-type">Type: enum (of string)</span><br/>
 <span class="description"><p>The data source which will be used to populate this form field.<br />
-See the  <a href="#login-form-field-types">Login Form Field Types</a> table  for an explanation of the values.</p>
+See the  <a href="#resource_servers_forms_login-login-form-field-types">Login Form Field Types</a> table for an explanation of the values.</p>
 </span><div class="enum-value" id="resource_servers_items_forms_login_login_resources_items_fields_items_source_enum">
             <h4>Must be one of:</h4>
             <ul class="list-group"><li class="list-group-item enum-item">"static"</li><li class="list-group-item enum-item">"attribute"</li><li class="list-group-item enum-item">"service"</li></ul>
@@ -18450,7 +18618,7 @@ See the  <a href="#login-form-field-types">Login Form Field Types</a> table  for
         </svg>
     <a href="#resource_servers_items_forms_login_login_resources_items_fields_items_value" onclick="anchorLink('resource_servers_items_forms_login_login_resources_items_fields_items_value')">value</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
 <span class="description"><p>This entry defines what information for the given source will be used to populate this form field.<br />
-See the  <a href="#login-form-field-values">Login Form Field Values</a> table for an explanation of the values.</p>
+See the  <a href="#resource_servers_forms_login-login-form-field-values">Login Form Field Values</a> table for an explanation of the values.</p>
 </span>
         
 
@@ -21420,19 +21588,26 @@ If custom is specified, the <code>supported_groups</code> configuration  must sp
         </svg>
     <a href="#resource_servers_items_ssl_supported_groups" onclick="anchorLink('resource_servers_items_ssl_supported_groups')">supported_groups</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
 <div class="description collapse" id="collapseDescription_resource_servers_items_ssl_supported_groups">
-            <p>Control which named groups to allow in the TLSv1.2 and  TLSv1.3 key agreement. It is only used when <code>key_agreement</code> is set to <code>custom</code>. ### Supported Groups<br />
-  - <code>ECDHE_X25519MLKEM768</code><br />
-  - <code>ECDHE_X25519</code><br />
-  - <code>ECDHE_SecP256r1MLKEM768</code><br />
-  - <code>ECDHE_SECP256R1</code><br />
-  - <code>ECDHE_SecP384r1MLKEM1024</code><br />
-  - <code>ECDHE_SECP384R1</code><br />
-  - <code>ECDHE_SECP521R1</code><br />
-  - <code>ECDHE_X448</code><br />
-  - <code>MLKEM768</code><br />
-  - <code>MLKEM1024</code></p>
+            <p>Control which named groups to allow in the TLSv1.2 and TLSv1.3 key agreement. It is only used when <code>key_agreement</code> is set to <code>custom</code>.</p>
 
-<h3>Supported Groups for TLSv1.3 The following groups can only be configured when TLSv1.3 is enabled:</h3>
+<h3>Supported Groups</h3>
+
+<ul>
+<li><code>ECDHE_X25519MLKEM768</code></li>
+<li><code>ECDHE_X25519</code></li>
+<li><code>ECDHE_SecP256r1MLKEM768</code></li>
+<li><code>ECDHE_SECP256R1</code></li>
+<li><code>ECDHE_SecP384r1MLKEM1024</code></li>
+<li><code>ECDHE_SECP384R1</code></li>
+<li><code>ECDHE_SECP521R1</code></li>
+<li><code>ECDHE_X448</code></li>
+<li><code>MLKEM768</code></li>
+<li><code>MLKEM1024</code></li>
+</ul>
+
+<h3>Supported Groups for TLSv1.3</h3>
+
+<p>The following groups can only be configured when TLSv1.3 is enabled:</p>
 
 <ul>
 <li><code>ECDHE_X25519MLKEM768</code></li>
@@ -21554,14 +21729,78 @@ If custom is specified, the <code>supported_groups</code> configuration  must sp
         </svg>
     <a href="#resource_servers_items_ssl_fips_processing" onclick="anchorLink('resource_servers_items_ssl_fips_processing')">fips_processing</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
 <div class="description collapse" id="collapseDescription_resource_servers_items_ssl_fips_processing">
-            <p>A boolean which indicates whether FIPS 140 certified cryptography providers should be used for communication with the protected  application.</p>
+            <p>A boolean which indicates whether FIPS 140 processing is enabled for communication with the protected application. When enabled, FIPS 140 approved algorithms are used, and other parameters, such as the minimum key sizes, are restricted to FIPS 140 requirements.<br />
+This setting does not control whether the cryptographic provider is FIPS 140 certified. See <a href="#resource_servers_ssl_fips_certified_provider">fips<em>certified</em>provider</a> for that setting.</p>
 
-<p>The FIPS 140 compliance level depends on the version of the  cryptography provider in use. By default, this will be FIPS 140-3.  If version 8 of the cryptography provider is used, due to TLS 1.1  or earlier being enabled, this will be FIPS 140-2.</p>
+<p>The FIPS 140 compliance level depends on the version of the cryptography provider in use. By default, this will be FIPS 140-3. If version 8 of the cryptography provider is used, due to TLS 1.1 or earlier being enabled, this will be FIPS 140-2.</p>
 
         </div>
         <div>
             <a class="collapse-description-link collapsed" data-toggle="collapse" href="#collapseDescription_resource_servers_items_ssl_fips_processing"
                aria-expanded="false" aria-controls="collapseDescriptionresource_servers_items_ssl_fips_processing"
+            ></a>
+        </div>
+        
+
+        
+        
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionresource_servers_items_ssl_fips_certified_provider">
+    <div class="card">
+        <div class="card-header" id="headingresource_servers_items_ssl_fips_certified_provider">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#resource_servers_items_ssl_fips_certified_provider"
+                        aria-expanded="" aria-controls="resource_servers_items_ssl_fips_certified_provider" onclick="setAnchor('#resource_servers_items_ssl_fips_certified_provider')"><span class="property-name">fips_certified_provider</span></button>
+            </h2>
+        </div>
+
+        <div id="resource_servers_items_ssl_fips_certified_provider"
+             class="collapse property-definition-div" aria-labelledby="headingresource_servers_items_ssl_fips_certified_provider"
+             data-parent="#accordionresource_servers_items_ssl_fips_certified_provider">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#resource_servers" onclick="anchorLink('resource_servers')">resource_servers</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#resource_servers_items" onclick="anchorLink('resource_servers_items')">resource_servers items</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#resource_servers_items_ssl" onclick="anchorLink('resource_servers_items_ssl')">ssl</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#resource_servers_items_ssl_fips_certified_provider" onclick="anchorLink('resource_servers_items_ssl_fips_certified_provider')">fips_certified_provider</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
+<div class="description collapse" id="collapseDescription_resource_servers_items_ssl_fips_certified_provider">
+            <p>A boolean which indicates whether the FIPS 140 certified cryptographic provider is used for communication with the protected application. This setting only has an effect when <code>fips_processing</code> is enabled for this resource server. If set to <code>false</code>, the cryptographic provider used will not be FIPS 140 certified.<br />
+If this setting is not specified, the value from the server <a href="#server_ssl_applications">applications SSL setting</a> will be used.</p>
+
+        </div>
+        <div>
+            <a class="collapse-description-link collapsed" data-toggle="collapse" href="#collapseDescription_resource_servers_items_ssl_fips_certified_provider"
+               aria-expanded="false" aria-controls="collapseDescriptionresource_servers_items_ssl_fips_certified_provider"
             ></a>
         </div>
         
@@ -21913,7 +22152,7 @@ If custom is specified, the <code>supported_groups</code> configuration  must sp
             />
         </svg>
     <a href="#policies_http_transformations_request_items_paths" onclick="anchorLink('policies_http_transformations_request_items_paths')">paths</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
-<span class="description"><p>The paths for which this transformation will take place. If the wildcard "*" is specified all paths will be matched. This entry is an array and can be used to specify multiple paths.</p>
+<span class="description"><p>The paths for which this transformation will take place. If the wildcard <code>*</code> is specified all paths will be matched. This entry is an array and can be used to specify multiple paths.</p>
 </span>
         
 
@@ -22031,7 +22270,7 @@ If custom is specified, the <code>supported_groups</code> configuration  must sp
             />
         </svg>
     <a href="#policies_http_transformations_request_items_method" onclick="anchorLink('policies_http_transformations_request_items_method')">method</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>The HTTP method for which this transformation will take place. If the wildcard "*" is specified all methods will be matched.</p>
+<span class="description"><p>The HTTP method for which this transformation will take place. If the wildcard <code>*</code> is specified all methods will be matched.</p>
 </span>
         
 
@@ -22576,7 +22815,7 @@ If custom is specified, the <code>supported_groups</code> configuration  must sp
         </svg>
     <a href="#policies_http_transformations_postauthn_items_authentication_mechanisms" onclick="anchorLink('policies_http_transformations_postauthn_items_authentication_mechanisms')">authentication_mechanisms</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
 <span class="description"><p>The authentication mechanisms for which this transformation should be  triggered.<br />
-The name of the authentication mechanism is located within the AZN<em>CRED</em>AUTH_METHOD attribute of an authenticated credential.</p>
+The name of the authentication mechanism is located within the <code>AZN_CRED_AUTH_METHOD</code> attribute of an authenticated credential.</p>
 </span>
         
 
@@ -22867,7 +23106,7 @@ The name of the authentication mechanism is located within the AZN<em>CRED</em>A
 <div class="description collapse" id="collapseDescription_policies_http_transformations_secrets">
             <p>This node contains secrets which can be loaded in Lua HTTP Transformation rules.<br />
 The secret values can be loaded using the <code>Control.getConfig</code> method, passing a nil value for the first parameter and the secret name for the second parameter.<br />
-For example, the following Lua snippet loads the value of a secret named "serviceApiKey":<br />
+For example, the following Lua snippet loads the value of a secret named <code>serviceApiKey</code>:<br />
 <code>value = Control.getConfig(nil, "serviceApiKey")</code></p>
 
         </div>
@@ -23100,7 +23339,7 @@ For example, the following Lua snippet loads the value of a secret named "servic
     <a href="#policies_http_transformations_utilities" onclick="anchorLink('policies_http_transformations_utilities')">utilities</a></div><span class="badge badge-dark value-type">Type: array of object</span><br/>
 <div class="description collapse" id="collapseDescription_policies_http_transformations_utilities">
             <p>This node contains utility Lua scripts that can be included and reused across multiple HTTP transformation rules. These scripts are not executed directly but can be loaded using the <code>require</code> function within any transformation rule.<br />
-For example, if you define a utility script named "common_utils", you can include it in your transformation rules with:<br />
+For example, if you define a utility script named <code>common_utils</code>, you can include it in your transformation rules with:<br />
 <code>local utils = require("common_utils")</code></p>
 
         </div>
@@ -23332,9 +23571,9 @@ For example, if you define a utility script named "common_utils", you can includ
 <div class="description collapse" id="collapseDescription_policies_cors">
             <p>The reverse proxy can support cross-origin resource sharing with CORS aware clients.<br />
 Each defined policy must at a minimum contain:<br />
-  * name<br />
-  * method<br />
-  * policy:allow_origins</p>
+ - <code>name</code><br />
+ - <code>method</code><br />
+ - <code>policy/allow_origins</code></p>
 
 <p>This entry is an array and can be used to specify multiple CORS policies.</p>
 
@@ -24567,7 +24806,7 @@ This entry is an array and can be used to define multiple policies.</p>
             />
         </svg>
     <a href="#policies_rate_limiting_items_methods" onclick="anchorLink('policies_rate_limiting_items_methods')">methods</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
-<span class="description"><p>The methods to which this rate limiting rule will be applied. If the wildcard "*" is specified all methods will be matched.</p>
+<span class="description"><p>The methods to which this rate limiting rule will be applied. If the wildcard <code>*</code> is specified all methods will be matched.</p>
 </span>
         
 
@@ -25317,13 +25556,38 @@ This entry is an array and can define multiple content injection points.</p>
         </svg>
     <a href="#policies_authorization" onclick="anchorLink('policies_authorization')">authorization</a></div><span class="badge badge-dark value-type">Type: array of object</span><br/>
 <div class="description collapse" id="collapseDescription_policies_authorization">
-            <p>The gateway can apply authorization rules to incoming requests. This entry defines a list of matching requests, rules and actions to perform if matches are found. The rules can be either:<br />
-  * Defined directly here in an entry.<br />
-  * Defined in the authorization section and reference by name here in an entry.</p>
+            <p>The gateway can apply authorization rules to incoming requests.<br />
+This entry defines a list of matching requests, rules and actions<br />
+to perform if matches are found.</p>
 
-<p>This entry defines authorization rules directly. There are also two pre-defined rules which can be used:<br />
-  * "anyuser" : Which allows access to any user, even if they are not authenticated.<br />
-  * "anyauth" : Which allows access to any authenticated user.</p>
+<p>The rules can be either:</p>
+
+<ul>
+<li>Defined directly here in an entry.</li>
+<li>Defined in the authorization section and reference by name here in an entry.</li>
+</ul>
+
+<p>This entry defines authorization rules directly.<br />
+There are also two pre-defined rules which can be used:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Rule</th>
+  <th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>anyuser</code></td>
+  <td>Allows access to any user, even if they are not authenticated.</td>
+</tr>
+<tr>
+  <td><code>anyauth</code></td>
+  <td>Allows access to any authenticated user.</td>
+</tr>
+</tbody>
+</table>
 
         </div>
         <div>
@@ -25919,31 +26183,31 @@ This entry is an array and can define multiple content injection points.</p>
 </thead>
 <tbody>
 <tr>
-  <td>%USERNAME%</td>
+  <td><code>%USERNAME%</code></td>
   <td>The current logged in user, or <code>unauthenticated</code> for unauthenticated users.</td>
 </tr>
 <tr>
-  <td>%METHOD%</td>
+  <td><code>%METHOD%</code></td>
   <td>The HTTP method of the request which matched this policy.</td>
 </tr>
 <tr>
-  <td>%URL%</td>
+  <td><code>%URL%</code></td>
   <td>The URL the client was attempting to access when this policy was matched.</td>
 </tr>
 <tr>
-  <td>%HOSTNAME%</td>
+  <td><code>%HOSTNAME%</code></td>
   <td>The hostname (HTTP Host header) of the client request which matched this policy.</td>
 </tr>
 <tr>
-  <td>%PROTOCOL%</td>
+  <td><code>%PROTOCOL%</code></td>
   <td>The protocol (<code>http</code> or <code>https</code>) which was used</td>
 </tr>
 <tr>
-  <td>%CREDATTR{&lt;attribute_name&gt;}%</td>
+  <td><code>%CREDATTR{&lt;attribute_name&gt;}%</code></td>
   <td>The value of the credential attribute named by <code>&lt;attribute_name&gt;</code>.</td>
 </tr>
 <tr>
-  <td>%HTTPHDR{&lt;header_name&gt;}%</td>
+  <td><code>%HTTPHDR{&lt;header_name&gt;}%</code></td>
   <td>The value of the HTTP header from the client request named by <code>&lt;header_name&gt;</code>.</td>
 </tr>
 </tbody>
@@ -26284,7 +26548,7 @@ Setting this to '0' indicates to the provider that the user should re-authentica
         </svg>
     <a href="#policies_authorization_items_obligation_redirect_url" onclick="anchorLink('policies_authorization_items_obligation_redirect_url')">redirect_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
 <span class="description"><p>Allows clients to be redirected to a URL as a result of this policy evaluating successfully.<br />
-This URL can contain embedded macros to include contextual information about the request and client which was obligated to be redirected to this URL. See the  <a href="#redirect-url-macros">Redirect URL Macros</a> table above for  the available macros.</p>
+This URL can contain embedded macros to include contextual information about the request and client which was obligated to be redirected to this URL. See the  <a href="#policies_authorization_obligation-redirect-url-macros">Redirect URL Macros</a> table above for the available macros.</p>
 </span>
         
 
@@ -26392,12 +26656,18 @@ This URL can contain embedded macros to include contextual information about the
         </svg>
     <a href="#policies_waf" onclick="anchorLink('policies_waf')">waf</a></div><span class="badge badge-dark value-type">Type: object</span><br/>
 <div class="description collapse" id="collapseDescription_policies_waf">
-            <p>The gateway can act as a Web Application Firewall using the ModSecurity engine.<br />
-The Web Application Firewall policy must at a minimum contain:<br />
-  * configuration<br />
-  * rules</p>
+            <p>The gateway can act as a Web Application Firewall using the ModSecurity engine.</p>
 
-<p>If there are no request_match entries defined, the WAF will only be active when the Control.triggerWAF function has been called from  within a Lua HTTP Transformation. </p>
+<p>The Web Application Firewall policy must at a minimum contain:</p>
+
+<ul>
+<li><code>configuration</code></li>
+<li><code>rules</code></li>
+</ul>
+
+<p>If there are no request_match entries defined, the WAF will only be<br />
+active when the <code>Control.triggerWAF</code> function has been called from<br />
+within a Lua HTTP Transformation. </p>
 
         </div>
         <div>
@@ -26796,8 +27066,8 @@ The Web Application Firewall policy must at a minimum contain:<br />
     <a href="#policies_waf_request_match" onclick="anchorLink('policies_waf_request_match')">request_match</a></div><span class="badge badge-dark value-type">Type: array of object</span><br/>
 <span class="description"><p>This entry defines a list of request matches for which the Web  Application Firewall will be run.<br />
 Each defined request match must contain at least:<br />
-  * method<br />
-  * path</p>
+ - <code>method</code><br />
+ - <code>path</code></p>
 </span>
         
 
@@ -27982,11 +28252,11 @@ The default is to overwrite any existing value.</p>
             <p>The gateway can apply authorization rules to incoming requests. These rules can be either:</p>
 
 <ul>
-<li>Defined directly in a policies:authorization entry.</li>
-<li>Defined here in the authorization section and reference by name in a policies:authorization entry.</li>
+<li>Defined directly in a <code>policies/authorization</code> entry.</li>
+<li>Defined here in the <code>authorization</code> section and reference by name in a <code>policies/authorization</code> entry.</li>
 </ul>
 
-<p>This entry defines authorization rules which can be referred to by name in a policies/authorization entry.</p>
+<p>This entry defines authorization rules which can be referred to by name in a <code>policies/authorization</code> entry.</p>
 
 <p>This entry is an array and can be used to specify multiple rules.</p>
 
@@ -28004,15 +28274,15 @@ The default is to overwrite any existing value.</p>
 <tbody>
 <tr>
   <td>logical operators</td>
-  <td>and, or, not</td>
+  <td><code>and</code>, <code>or</code>, <code>not</code></td>
 </tr>
 <tr>
   <td>multi-valued operators</td>
-  <td>any, all</td>
+  <td><code>any</code>, <code>all</code></td>
 </tr>
 <tr>
   <td>relational operators</td>
-  <td>=, !=, matches, &gt;, &gt;=, &lt;, &lt;=, exists</td>
+  <td><code>=</code>, <code>!=</code>, <code>matches</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>exists</code></td>
 </tr>
 </tbody>
 </table>
@@ -28030,28 +28300,28 @@ The default is to overwrite any existing value.</p>
 </thead>
 <tbody>
 <tr>
-  <td>(any groupIds = "administrator")</td>
-  <td>Match when the user is in the administrator group.</td>
+  <td><code>(any groupIds = "administrator")</code></td>
+  <td>Match when the user is in the <code>administrator</code> group.</td>
 </tr>
 <tr>
-  <td>(all authenticationLevels &gt;= "2")</td>
-  <td>Match when all credential authenticationLevels are at least level 2.</td>
+  <td><code>(all authenticationLevels &gt;= "2")</code></td>
+  <td>Match when all credential <code>authenticationLevels</code> are at least level 2.</td>
 </tr>
 <tr>
-  <td>(attribute_a matches "a(?:bc)*")</td>
-  <td>Match when the value of the credential attribute "attribute_a" matches the regular expression.</td>
+  <td><code>(attribute_a matches "a(?:bc)*")</code></td>
+  <td>Match when the value of the credential attribute <code>attribute_a</code> matches the regular expression.</td>
 </tr>
 <tr>
-  <td>(level &gt;= "2") and (any groupIds = "forbidden")</td>
-  <td>Match when the credential attribute "level" is at least level 2 and the user is in the forbidden group.</td>
+  <td><code>(level &gt;= "2") and (any groupIds = "forbidden")</code></td>
+  <td>Match when the credential attribute <code>level</code> is at least level 2 and the user is in the <code>forbidden</code> group.</td>
 </tr>
 <tr>
-  <td>(not exists attribute_c)</td>
-  <td>Match when the credential does not have an attribute named "attribute_c".</td>
+  <td><code>(not exists attribute_c)</code></td>
+  <td>Match when the credential does not have an attribute named <code>attribute_c</code>.</td>
 </tr>
 <tr>
-  <td>(AZN<em>CRED</em>PRINCIPAL<em>NAME = "user</em>a")</td>
-  <td>Match when the credential attribute "AZN<em>CRED</em>PRINCIPAL<em>NAME" is equal to "user</em>a".</td>
+  <td><code>(AZN_CRED_PRINCIPAL_NAME = "user_a")</code></td>
+  <td>Match when the credential attribute <code>AZN_CRED_PRINCIPAL_NAME</code> is equal to <code>user_a</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -28291,12 +28561,15 @@ The default is to overwrite any existing value.</p>
     <a href="#services_credential" onclick="anchorLink('services_credential')">credential</a></div><span class="badge badge-dark value-type">Type: array of object</span><br/>
 <div class="description collapse" id="collapseDescription_services_credential">
             <p>This configuration is used to describe an external credential service which IAG can use to retrieve credentials for use in single sign-on to protected applications.<br />
-Each credential service must contain:<br />
-  * name<br />
-  * enc<em>key<br />
-  * host<br />
-  * url</em>pattern<br />
-  * user_attribute</p>
+Each credential service must contain:</p>
+
+<ul>
+<li><code>name</code></li>
+<li><code>enc_key</code></li>
+<li><code>host</code></li>
+<li><code>url_pattern</code></li>
+<li><code>user_attribute</code></li>
+</ul>
 
 <p>This entry is an array and can be used to specify multiple credential services.</p>
 
@@ -28608,7 +28881,7 @@ Each credential service must contain:<br />
             />
         </svg>
     <a href="#services_credential_items_url_pattern" onclick="anchorLink('services_credential_items_url_pattern')">url_pattern</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>The path of the endpoint where the credentials will be retrieved from. This must contain the {user} and {resource} macros. When communicating with the credential service, IAG will substitute <code>{resource}</code> for the resource name provided in the configuration which refers to this credential service.</p>
+<span class="description"><p>The path of the endpoint where the credentials will be retrieved from. This must contain the <code>{user}</code> and <code>{resource}</code> macros. When communicating with the credential service, IAG will substitute <code>{resource}</code> for the resource name provided in the configuration which refers to this credential service.</p>
 </span>
         
 
@@ -28663,7 +28936,7 @@ Each credential service must contain:<br />
             />
         </svg>
     <a href="#services_credential_items_user_attribute" onclick="anchorLink('services_credential_items_user_attribute')">user_attribute</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "AZN_PRINCIPAL_ID"</span><br/>
-<span class="description"><p>The name of the credential attribute which is used to populate the {user} macro in the URL used when communicating with the credential service.</p>
+<span class="description"><p>The name of the credential attribute which is used to populate the <code>{user}</code> macro in the URL used when communicating with the credential service.</p>
 </span>
         
 
@@ -29462,8 +29735,8 @@ The endpoint should conform to the OAuth client credential flow (OAuth 2.0 RFC 6
         </svg>
     <a href="#services_credential_items_authentication_sso_payload" onclick="anchorLink('services_credential_items_authentication_sso_payload')">payload</a></div><span class="badge badge-dark value-type">Type: enum (of string)</span> <span class="badge badge-success default-value">Default: "basic"</span><br/>
 <span class="description"><p>Specifies how the client id and secret will be posted to the authentication endpoint.<br />
-  - If this value is <code>form</code>, the client id and secret will be included in forms POST data.<br />
-  - If this value is <code>basic</code>, a basic authentication header will be constructed using the client id and secret.</p>
+ - If this value is <code>form</code>, the client id and secret will be included in forms POST data.<br />
+ - If this value is <code>basic</code>, a basic authentication header will be constructed using the client id and secret.</p>
 </span><div class="enum-value" id="services_credential_items_authentication_sso_payload_enum">
             <h4>Must be one of:</h4>
             <ul class="list-group"><li class="list-group-item enum-item">"basic"</li><li class="list-group-item enum-item">"form"</li></ul>
@@ -29532,7 +29805,7 @@ The endpoint should conform to the OAuth client credential flow (OAuth 2.0 RFC 6
             />
         </svg>
     <a href="#services_credential_items_authentication_access_token" onclick="anchorLink('services_credential_items_authentication_access_token')">access_token</a></div><span class="badge badge-dark value-type">Type: object</span><br/>
-<span class="description"><p>Uses an access token presented in the authorization header as a bearer token when communicating with the credential service.</p>
+<span class="description"><p>Uses an access token presented in the <code>Authorization</code> header as a bearer token when communicating with the credential service.</p>
 </span>
         
 
@@ -29877,15 +30150,25 @@ Alternatively, if surrounded by {}, this field can name a credential attribute f
         </svg>
     <a href="#services_kerberos" onclick="anchorLink('services_kerberos')">kerberos</a></div><span class="badge badge-dark value-type">Type: object</span><br/>
 <div class="description collapse" id="collapseDescription_services_kerberos">
-            <p>This configuration is used to describe a Kerberos configuration file which IAG can use to perform Kerberos Constrained Delegation as a means of authentication to a protected application.<br />
-The Kerberos service must contain:<br />
-  * keytab<br />
-  * keytab_spn<br />
-  * realms<br />
-  * libdefaults</p>
+            <p>This configuration is used to describe a Kerberos configuration file<br />
+which IAG can use to perform Kerberos Constrained Delegation as a means of<br />
+authentication to a protected application.</p>
 
-<p><code>keytab_spn</code> and <code>keytab</code> must correspond to the service principal name and generated key table for a user which IAG will authenticate itself as. This user must have permission to perform delegated authentication.<br />
-This entry is an object and can be used to specify a single kerberos service.</p>
+<p>The Kerberos service must contain:</p>
+
+<ul>
+<li><code>keytab</code></li>
+<li><code>keytab_spn</code></li>
+<li><code>realms</code></li>
+<li><code>libdefaults</code></li>
+</ul>
+
+<p><code>keytab_spn</code> and <code>keytab</code> must correspond to the service principal name<br />
+and generated key table for a user which IAG will authenticate itself<br />
+as. This user must have permission to perform delegated authentication.</p>
+
+<p>This entry is an object and can be used to specify a single kerberos<br />
+service.</p>
 
         </div>
         <div>
@@ -29999,7 +30282,7 @@ This entry is an object and can be used to specify a single kerberos service.</p
             />
         </svg>
     <a href="#services_kerberos_keytab_spn" onclick="anchorLink('services_kerberos_keytab_spn')">keytab_spn</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>The service principal name of the impersonating user when creating a Kerberos token. The service principal name can be determined by executing the Microsoft utility <code>setspn</code> (that is, setspn -L user, where user is the identity of the IAG account).</p>
+<span class="description"><p>The service principal name of the impersonating user when creating a Kerberos token. The service principal name can be determined by executing the Microsoft utility <code>setspn</code> (that is, <code>setspn -L &lt;user&gt;</code>, where <code>&lt;user&gt;</code> is the identity of the IAG account).</p>
 </span>
         
 
@@ -30269,7 +30552,7 @@ This entry is an object and can be used to specify a single kerberos service.</p
             />
         </svg>
     <a href="#services_kerberos_realms_items_properties" onclick="anchorLink('services_kerberos_realms_items_properties')">properties</a></div><span class="badge badge-dark value-type">Type: array of object</span><br/>
-<span class="description"><p>Advanced additional properties to be added to the Realm configuration. These properties correspond to the properties in the [realms] &lt;realm name&gt; section of krb5.conf.</p>
+<span class="description"><p>Advanced additional properties to be added to the Realm configuration. These properties correspond to the properties in the <code>[realms] &lt;realm name&gt;</code> section of <code>krb5.conf</code>.</p>
 </span>
         
 
@@ -30593,7 +30876,7 @@ This entry is an object and can be used to specify a single kerberos service.</p
             />
         </svg>
     <a href="#services_kerberos_libdefaults" onclick="anchorLink('services_kerberos_libdefaults')">libdefaults</a></div><span class="badge badge-dark value-type">Type: object</span><br/>
-<span class="description"><p>Advanced additional properties to be added to the Kerberos library configuration. These properties correspond to the properties in the [libdefaults] section of krb5.conf.</p>
+<span class="description"><p>Advanced additional properties to be added to the Kerberos library configuration. These properties correspond to the properties in the <code>[libdefaults]</code> section of <code>krb5.conf</code>.</p>
 </span>
         
 
@@ -33403,11 +33686,18 @@ If custom is specified, the <code>supported_groups</code> configuration  must sp
             />
         </svg>
     <a href="#services_redis_collections_items_servers_items_ssl_supported_groups_items" onclick="anchorLink('services_redis_collections_items_servers_items_ssl_supported_groups_items')">supported_groups items</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>The name(s) of the groups which will be permitted.<br />
+<div class="description collapse" id="collapseDescription_services_redis_collections_items_servers_items_ssl_supported_groups_items">
+            <p>The name(s) of the groups which will be permitted.<br />
 For a list of valid ciphers, see:<br />
-  - <a href="#supported-groups">Supported Groups</a><br />
-  - <a href="#supported-groups-for-tlsv13">Supported Groups for TLSv1.3</a></p>
-</span>
+  - <a href="#services_redis_collections_servers_ssl_supported_groups-supported-groups">Supported Groups</a><br />
+  - <a href="#services_redis_collections_servers_ssl_supported_groups-supported-groups-for-tlsv13">Supported Groups for TLSv1.3</a></p>
+
+        </div>
+        <div>
+            <a class="collapse-description-link collapsed" data-toggle="collapse" href="#collapseDescription_services_redis_collections_items_servers_items_ssl_supported_groups_items"
+               aria-expanded="false" aria-controls="collapseDescriptionservices_redis_collections_items_servers_items_ssl_supported_groups_items"
+            ></a>
+        </div>
         
 
         
@@ -33506,8 +33796,76 @@ For a list of valid ciphers, see:<br />
         </svg>
     <a href="#logging_language" onclick="anchorLink('logging_language')">language</a></div><span class="badge badge-dark value-type">Type: enum (of string)</span> <span class="badge badge-success default-value">Default: "en"</span><br/>
 <div class="description collapse" id="collapseDescription_logging_language">
-            <p>Specifies the language in which the log messages will be displayed. The LANG environment variable, if set, will take precedence over this configuration entry.  The following languages are supported:<br />
-| Language Code | Language | | ------------- | -------- | | cs | Czech | | de | German | | en | English | | es | Spanish | | fr | French | | hu | Hungarian | | it | Italian | | ja | Japanese | | ko | Korean | | pl | Polish | | pt | Brazilian Portuguese | | ru | Russian | | zh<em>CN | Chinese (Simplified) | | zh</em>TW | Chinese (Traditional) |</p>
+            <p>Specifies the language in which the log messages will be displayed.</p>
+
+<p>The LANG environment variable, if set, will take precedence over this configuration entry.  The following languages are supported:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Language Code</th>
+  <th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>cs</code></td>
+  <td>Czech</td>
+</tr>
+<tr>
+  <td><code>de</code></td>
+  <td>German</td>
+</tr>
+<tr>
+  <td><code>en</code></td>
+  <td>English</td>
+</tr>
+<tr>
+  <td><code>es</code></td>
+  <td>Spanish</td>
+</tr>
+<tr>
+  <td><code>fr</code></td>
+  <td>French</td>
+</tr>
+<tr>
+  <td><code>hu</code></td>
+  <td>Hungarian</td>
+</tr>
+<tr>
+  <td><code>it</code></td>
+  <td>Italian</td>
+</tr>
+<tr>
+  <td><code>ja</code></td>
+  <td>Japanese</td>
+</tr>
+<tr>
+  <td><code>ko</code></td>
+  <td>Korean</td>
+</tr>
+<tr>
+  <td><code>pl</code></td>
+  <td>Polish</td>
+</tr>
+<tr>
+  <td><code>pt</code></td>
+  <td>Brazilian Portuguese</td>
+</tr>
+<tr>
+  <td><code>ru</code></td>
+  <td>Russian</td>
+</tr>
+<tr>
+  <td><code>zh_CN</code></td>
+  <td>Chinese (Simplified)</td>
+</tr>
+<tr>
+  <td><code>zh_TW</code></td>
+  <td>Chinese (Traditional)</td>
+</tr>
+</tbody>
+</table>
 
         </div>
         <div>
@@ -33711,139 +34069,139 @@ For a list of valid ciphers, see:<br />
 </thead>
 <tbody>
 <tr>
-  <td>%a</td>
+  <td><code>%a</code></td>
   <td>Client IP Address.</td>
 </tr>
 <tr>
-  <td>%A</td>
+  <td><code>%A</code></td>
   <td>Local IP Address.</td>
 </tr>
 <tr>
-  <td>%b</td>
+  <td><code>%b</code></td>
   <td>Bytes in the response excluding HTTP headers in CLF format: <code>-</code> instead of 0 when no bytes are returned.</td>
 </tr>
 <tr>
-  <td>%B</td>
+  <td><code>%B</code></td>
   <td>Bytes in the response excluding HTTP headers.</td>
 </tr>
 <tr>
-  <td>%{attribute}C</td>
+  <td><code>%{attribute}C</code></td>
   <td>Attribute from the credential named <code>attribute</code>.</td>
 </tr>
 <tr>
-  <td>%{cookie}e</td>
+  <td><code>%{cookie}e</code></td>
   <td>Contents of the Cookie <code>cookie</code> in the request.</td>
 </tr>
 <tr>
-  <td>%{cookie}E</td>
+  <td><code>%{cookie}E</code></td>
   <td>Contents of the Cookie <code>cookie</code> in the response.</td>
 </tr>
 <tr>
-  <td>%d</td>
+  <td><code>%d</code></td>
   <td>Transaction identifier, or session sequence number.</td>
 </tr>
 <tr>
-  <td>%F</td>
+  <td><code>%F</code></td>
   <td>Time taken to serve the request in microseconds.</td>
 </tr>
 <tr>
-  <td>%{attribute}g</td>
+  <td><code>%{attribute}g</code></td>
   <td>Cryptographic attribute of the connection. Valid values for attribute are: tls-version, cipher-spec, supported-group, server-sig-scheme, client-sig-scheme</td>
 </tr>
 <tr>
-  <td>%h</td>
+  <td><code>%h</code></td>
   <td>Client host.</td>
 </tr>
 <tr>
-  <td>%H</td>
+  <td><code>%H</code></td>
   <td>Request protocol.</td>
 </tr>
 <tr>
-  <td>%{header}i</td>
+  <td><code>%{header}i</code></td>
   <td>Contents of the Header <code>header</code> in the request.</td>
 </tr>
 <tr>
-  <td>%j</td>
+  <td><code>%j</code></td>
   <td>The name of the resource server servicing the request.</td>
 </tr>
 <tr>
-  <td>%J</td>
+  <td><code>%J</code></td>
   <td>The length of time, in microseconds, that the resource server server spent processing the request. This will include the time that it took to send the request to the server, the length of time that it took the server to process the request, and the length of time that it took to read and process the response header.</td>
 </tr>
 <tr>
-  <td>%l</td>
-  <td>Client logname (RFC 1314) (default -).</td>
+  <td><code>%l</code></td>
+  <td>Client logname (RFC 1314) (default <code>-</code>).</td>
 </tr>
 <tr>
-  <td>%m</td>
-  <td>Request method (i.e. GET, POST, HEAD).</td>
+  <td><code>%m</code></td>
+  <td>Request method (i.e. <code>GET</code>, <code>POST</code>, <code>HEAD</code>).</td>
 </tr>
 <tr>
-  <td>%{header}o</td>
+  <td><code>%{header}o</code></td>
   <td>Contents of the Header <code>header</code> in the response.</td>
 </tr>
 <tr>
-  <td>%M</td>
+  <td><code>%M</code></td>
   <td>The time, in Common Log Format, at which the request was received with millisecond precision.</td>
 </tr>
 <tr>
-  <td>%p</td>
+  <td><code>%p</code></td>
   <td>Port over which the request was received.</td>
 </tr>
 <tr>
-  <td>%q</td>
+  <td><code>%q</code></td>
   <td>The decoded query string (prepended with <code>?</code> or empty).</td>
 </tr>
 <tr>
-  <td>%Q</td>
+  <td><code>%Q</code></td>
   <td>The raw query string (prepended with <code>?</code> or empty).</td>
 </tr>
 <tr>
-  <td>%r</td>
+  <td><code>%r</code></td>
   <td>First line of the request with decoded URL.</td>
 </tr>
 <tr>
-  <td>%R</td>
-  <td>First line of the request with decoded URL including HTTP://HOSTNAME.</td>
+  <td><code>%R</code></td>
+  <td>First line of the request with decoded URL including <code>HTTP://HOSTNAME</code>.</td>
 </tr>
 <tr>
-  <td>%s</td>
+  <td><code>%s</code></td>
   <td>Response status.</td>
 </tr>
 <tr>
-  <td>%S</td>
+  <td><code>%S</code></td>
   <td>The hostname of the backend server which serviced this request.</td>
 </tr>
 <tr>
-  <td>%t</td>
+  <td><code>%t</code></td>
   <td>Time in Common Log Format format.</td>
 </tr>
 <tr>
-  <td>%{format}t</td>
+  <td><code>%{format}t</code></td>
   <td>The time in the given format.</td>
 </tr>
 <tr>
-  <td>%T</td>
+  <td><code>%T</code></td>
   <td>Time taken to serve the request in seconds, or part thereof.</td>
 </tr>
 <tr>
-  <td>%u</td>
+  <td><code>%u</code></td>
   <td>Remote user.</td>
 </tr>
 <tr>
-  <td>%U</td>
+  <td><code>%U</code></td>
   <td>The URL requested.</td>
 </tr>
 <tr>
-  <td>%v</td>
+  <td><code>%v</code></td>
   <td>Canonical ServerName of the server servicing the request.</td>
 </tr>
 <tr>
-  <td>%z</td>
+  <td><code>%z</code></td>
   <td>The decoded path string.</td>
 </tr>
 <tr>
-  <td>%Z</td>
+  <td><code>%Z</code></td>
   <td>The raw path string.</td>
 </tr>
 </tbody>
@@ -34173,7 +34531,7 @@ For a list of valid ciphers, see:<br />
             />
         </svg>
     <a href="#logging_request_log_format" onclick="anchorLink('logging_request_log_format')">format</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "\"%h %u %t %r %s %b\""</span><br/>
-<span class="description"><p>The format of the events written to the request log. See the <a href="#log-format">Log Format</a> table above for the available directives.</p>
+<span class="description"><p>The format of the events written to the request log. See the <a href="#logging_request_log-log-format">Log Format</a> table above for the available directives.</p>
 </span>
         
 
